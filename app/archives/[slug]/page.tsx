@@ -6,12 +6,10 @@ import { archiveRowToRecord, getArchiveRecordBySlug } from "@/lib/archive/reposi
 
 const validSlugs = ["discord-automation", "tournament-platform", "hisarchives"] as const;
 
-export function generateStaticParams() {
-  return validSlugs.map((slug) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const slug = params.slug;
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
 
   if (!validSlugs.includes(slug as (typeof validSlugs)[number])) {
     if (!hasSupabaseAdminEnv()) {
@@ -44,8 +42,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function ArchiveDetailRoute({ params }: { params: { slug: string } }) {
-  const slug = params.slug;
+export default async function ArchiveDetailRoute({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
 
   if (hasSupabaseAdminEnv()) {
     try {

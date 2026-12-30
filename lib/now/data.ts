@@ -129,19 +129,6 @@ export const jeeChapters = {
 // ─── JEE Analytics ────────────────────────────────────────────────────────────
 
 export const jeeAnalytics = {
-  totalHours: 509,
-  streak: 24,
-  todayHours: 2.4,
-  sevenDayAvg: 3.07,
-  weeklyData: [
-    { day: "Mon", hours: 4.5 },
-    { day: "Tue", hours: 3.25 },
-    { day: "Wed", hours: 5.0 },
-    { day: "Thu", hours: 2.75 },
-    { day: "Fri", hours: 4.0 },
-    { day: "Sat", hours: 6.5 },
-    { day: "Sun", hours: 3.5 },
-  ],
   mockTests: [
     { date: "2026-05-10", name: "Full Mock #1", physics: 62, chemistry: 58, maths: 48 },
     { date: "2026-05-24", name: "Full Mock #2", physics: 67, chemistry: 61, maths: 54 },

@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   description: "Curated objects, stories, songs, and ideas for hisarchives.xyz.",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function GalleryRoute() {
   if (!hasSupabaseAdminEnv()) {
     return <GalleryPage />;

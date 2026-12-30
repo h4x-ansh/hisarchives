@@ -443,7 +443,7 @@ function ShelfSpine({
                     style={{ color: accent, textShadow: `0 0 10px ${accent}35` }}
                   >
                     <span>Learn more</span>
-                    <span className="transition-transform duration-200 group-hover:translate-x-1">?</span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
                   </Link>
                 </div>
               </div>
@@ -534,7 +534,7 @@ export function ArchivePage({ initialItems = [] }: { initialItems?: ArchiveCard[
                 "ACCESSING ARCHIVE...",
                 "LOADING RECORDS...",
                 "VERIFYING INDEX...",
-                "11 RECORDS FOUND",
+                `${archivedWork.length} ${archivedWork.length === 1 ? "RECORD" : "RECORDS"} FOUND`,
               ].map((line, index) => (
                 <motion.p
                   key={line}

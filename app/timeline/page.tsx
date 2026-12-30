@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description: "Chronological archive timeline for hisarchives.xyz.",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function TimelineRoute() {
   const initialEntries = await loadTimelineEntries();
   return <TimelinePage initialEntries={initialEntries} />;

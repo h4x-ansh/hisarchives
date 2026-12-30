@@ -20,18 +20,18 @@ export async function POST(request: Request) {
       }
 
       await deleteCuratedEntry(id);
-      return NextResponse.redirect(new URL("/test/curated", request.url));
+      return NextResponse.redirect(new URL("/test/curated", request.url), 303);
     }
 
     const submission = parseCuratedSubmission(formData);
 
     if (id && id !== "undefined" && id !== "null") {
       const updatedRecord = await updateCuratedEntry(id, submission);
-      return NextResponse.redirect(new URL(`/test/curated/edit/${updatedRecord.id}`, request.url));
+      return NextResponse.redirect(new URL(`/test/curated/edit/${updatedRecord.id}`, request.url), 303);
     }
 
     const createdRecord = await createCuratedEntry(submission);
-    return NextResponse.redirect(new URL(`/test/curated/edit/${createdRecord.id}`, request.url));
+    return NextResponse.redirect(new URL(`/test/curated/edit/${createdRecord.id}`, request.url), 303);
   } catch (error) {
     console.error("Curated submit failed:", error);
     return NextResponse.json(

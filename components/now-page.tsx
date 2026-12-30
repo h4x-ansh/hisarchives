@@ -922,11 +922,13 @@ function AnalyticsSection({
   stats,
   weeklyData,
   legendLabel,
+  note = "Stats show manually tracked estimates",
 }: {
   title: string;
   stats: { label: string; value: string; emoji?: string }[];
   weeklyData: { day: string; hours: number }[];
   legendLabel?: string;
+  note?: string;
 }) {
   return (
     <Card>
@@ -934,9 +936,48 @@ function AnalyticsSection({
       <StatsRow stats={stats} />
       <BarChart data={weeklyData} legendLabel={legendLabel} />
       <p style={{ textAlign: "center", fontSize: 11, color: "#4b5563", marginTop: 10 }}>
-        Stats show manually tracked estimates
+        {note}
       </p>
     </Card>
+  );
+}
+
+type StudyStats = {
+  totalHours: number;
+  streak: number;
+  todayHours: number;
+  sevenDayAvg: number;
+  weeklyData: { day: string; hours: number }[];
+};
+
+// Real totals from the minutes logged with the study timers
+function StudyAnalytics() {
+  const [stats, setStats] = useState<StudyStats | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/now/analytics")
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((d: StudyStats) => setStats(d))
+      .catch(() => setFailed(true));
+  }, []);
+
+  return (
+    <AnalyticsSection
+      title="Study Analytics"
+      stats={[
+        { label: "Total Hours", value: stats ? `${stats.totalHours}h` : "—" },
+        { label: "Streak 🔥", value: stats ? String(stats.streak) : "—" },
+        { label: "Today", value: stats ? `${stats.todayHours}h` : "—" },
+        { label: "7-Day Avg", value: stats ? `${stats.sevenDayAvg}h` : "—" },
+      ]}
+      weeklyData={stats?.weeklyData ?? []}
+      legendLabel="Hours Studied"
+      note={failed ? "Couldn't load study data" : stats ? "Last 7 days, from logged study time" : "Loading…"}
+    />
   );
 }
 
@@ -1294,19 +1335,7 @@ export function JEEPage({ isOwner }: { isOwner: boolean }) {
         />
       )}
 
-      {tab === "analytics" && (
-        <AnalyticsSection
-          title="Study Analytics"
-          stats={[
-            { label: "Total Hours", value: `${jeeAnalytics.totalHours}h` },
-            { label: "Streak 🔥", value: String(jeeAnalytics.streak) },
-            { label: "Today", value: `${jeeAnalytics.todayHours}h` },
-            { label: "7-Day Avg", value: `${jeeAnalytics.sevenDayAvg}h` },
-          ]}
-          weeklyData={jeeAnalytics.weeklyData}
-          legendLabel="Hours Studied"
-        />
-      )}
+      {tab === "analytics" && <StudyAnalytics />}
 
       {tab === "mocktests" && <MockTestsSection isOwner={isOwner} />}
     </TrackerLayout>

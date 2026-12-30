@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { seedTimelineEntries } from "@/lib/timeline/seed";
 import type { TimelineEntry } from "@/lib/timeline/types";
 
@@ -65,7 +65,8 @@ function CoverCard({
         marginLeft: -CARD_W / 2,
         marginTop: -CARD_H / 2,
         zIndex: 20 - absOffset * 2,
-        cursor: active ? "default" : "pointer",
+        cursor: active ? "inherit" : "pointer",
+        pointerEvents: "auto",
       }}
     >
       {/* card */}
@@ -81,7 +82,7 @@ function CoverCard({
         {/* visual */}
         <div className="relative h-[46%] w-full overflow-hidden">
           {entry.coverImageUrl ? (
-            <img src={entry.coverImageUrl} alt={entry.title} className="h-full w-full object-cover" />
+            <img src={entry.coverImageUrl} alt={entry.title} draggable={false} className="h-full w-full object-cover" />
           ) : (
             <div className="h-full w-full" style={{ background: visuals[visualIndex % visuals.length] }} />
           )}
@@ -128,11 +129,16 @@ function CoverCard({
                   {entry.year}
                 </p>
               </div>
-              {active && (
-                <div className="flex h-10 w-10 items-center justify-center rounded-full text-[#f6eedb] shadow-lg"
-                  style={{ background: "#1e2340" }}>
+              {active && entry.href && (
+                <Link
+                  href={entry.href}
+                  draggable={false}
+                  aria-label={`Open ${entry.title}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-[#f6eedb] shadow-lg transition-transform hover:scale-105"
+                  style={{ background: "#1e2340" }}
+                >
                   <span className="text-sm font-light">→</span>
-                </div>
+                </Link>
               )}
             </div>
           </div>
@@ -144,6 +150,7 @@ function CoverCard({
 
 export function TimelinePage({ initialEntries = [] }: { initialEntries?: TimelineEntry[] }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const didSwipe = useRef(false);
   const rm = useReducedMotion();
   const entries = initialEntries.length ? initialEntries : seedTimelineEntries;
 
@@ -202,23 +209,25 @@ export function TimelinePage({ initialEntries = [] }: { initialEntries?: Timelin
 
         {/* 3D coverflow stage */}
         <div className="relative flex flex-1 flex-col items-center justify-center">
-          <div
-            className="relative w-full"
-            style={{ height: CARD_H + 60, perspective: "1400px" }}
+          <motion.div
+            onPointerDownCapture={() => { didSwipe.current = false; }}
+            onPanStart={() => { didSwipe.current = true; }}
+            onPanEnd={(_, info) => {
+              if (info.offset.x < -40) setSelectedIndex(i => Math.min(i + 1, entries.length - 1));
+              else if (info.offset.x > 40) setSelectedIndex(i => Math.max(i - 1, 0));
+            }}
+            onClickCapture={(e) => {
+              // The click that ends a swipe must not also select a card or follow its link
+              if (!didSwipe.current) return;
+              didSwipe.current = false;
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+            className="relative w-full cursor-grab select-none active:cursor-grabbing"
+            style={{ height: CARD_H + 60, perspective: "1400px", touchAction: "pan-y" }}
           >
-            {/* drag capture layer */}
-            <motion.div
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.08}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -40) setSelectedIndex(i => Math.min(i + 1, entries.length - 1));
-                else if (info.offset.x > 40) setSelectedIndex(i => Math.max(i - 1, 0));
-              }}
-              className="absolute inset-0 z-40 cursor-grab active:cursor-grabbing"
-              style={{ touchAction: "none" }}
-            />
-            <div style={{ position: "relative", transformStyle: "preserve-3d", height: "100%" }}>
+            {/* Side cards sit behind this plane in 3D, so it must let clicks through to them */}
+            <div className="pointer-events-none" style={{ position: "relative", transformStyle: "preserve-3d", height: "100%" }}>
               {entries.map((entry, i) => (
                 <CoverCard
                   key={`${entry.date}-${entry.title}`}
@@ -229,7 +238,7 @@ export function TimelinePage({ initialEntries = [] }: { initialEntries?: Timelin
                 />
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* nav controls */}
           <div className="mt-8 flex items-center gap-5">

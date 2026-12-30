@@ -1,10 +1,7 @@
 import { NextResponse } from "next/server";
 import { getOwnerSession } from "@/lib/auth/owner";
+import { dayKey } from "@/lib/now/study";
 import { getSupabaseAdminClient, hasSupabaseAdminEnv } from "@/lib/supabase/admin";
-
-function todayStr() {
-  return new Date().toISOString().slice(0, 10);
-}
 
 export async function GET() {
   if (!hasSupabaseAdminEnv()) return NextResponse.json({ minutes: 0 });
@@ -14,7 +11,7 @@ export async function GET() {
   const { data } = await db
     .from("now_daily_minutes")
     .select("minutes")
-    .eq("date", todayStr())
+    .eq("date", dayKey())
     .maybeSingle();
 
   return NextResponse.json({ minutes: (data as { minutes?: number } | null)?.minutes ?? 0 });
@@ -40,7 +37,7 @@ export async function POST(req: Request) {
   const db = getSupabaseAdminClient() as any;
   const { error } = await db
     .from("now_daily_minutes")
-    .upsert({ date: todayStr(), minutes }, { onConflict: "date" });
+    .upsert({ date: dayKey(), minutes }, { onConflict: "date" });
 
   if (error) { console.error("[timer] DB error:", error.message); return new Response("Internal Server Error", { status: 500 }); }
   return NextResponse.json({ ok: true });

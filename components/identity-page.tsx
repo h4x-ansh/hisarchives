@@ -698,8 +698,8 @@ export function IdentityPage({ record }: { record?: IdentityRecord | null } = {}
       {/* Top-right nav links */}
       <nav className="fixed right-5 top-4 z-50 hidden items-center gap-6 sm:flex">
         <Link href="/" className="text-[0.6rem] uppercase tracking-[0.45em] text-white/45 transition hover:text-white/80">Home</Link>
-        <Link href="/journal" className="text-[0.6rem] uppercase tracking-[0.45em] text-white/45 transition hover:text-white/80">Journal</Link>
-        <Link href="/contact" className="text-[0.6rem] uppercase tracking-[0.45em] text-white/45 transition hover:text-white/80">Contact</Link>
+        <Link href="/activity" className="text-[0.6rem] uppercase tracking-[0.45em] text-white/45 transition hover:text-white/80">Journal</Link>
+        <Link href="#contact" className="text-[0.6rem] uppercase tracking-[0.45em] text-white/45 transition hover:text-white/80">Contact</Link>
       </nav>
 
       {/* ── Full-page fixed background ── */}
@@ -944,7 +944,7 @@ export function IdentityPage({ record }: { record?: IdentityRecord | null } = {}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/8 px-8 py-10 sm:px-10" style={{ background: "rgba(10,7,22,0.95)", boxShadow: "0 20px 60px rgba(0,0,0,0.4)" }}>
+            <div id="contact" className="relative scroll-mt-20 overflow-hidden rounded-[1.75rem] border border-white/8 px-8 py-10 sm:px-10" style={{ background: "rgba(10,7,22,0.95)", boxShadow: "0 20px 60px rgba(0,0,0,0.4)" }}>
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: "linear-gradient(to right, transparent, rgba(139,92,246,0.2), transparent)" }} />
               <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% -20%, rgba(88,28,135,0.14), transparent 60%)" }} />
               <div className="relative flex flex-wrap items-center justify-between gap-6">
