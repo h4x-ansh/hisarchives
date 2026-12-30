@@ -32,6 +32,3 @@ export function getSupabaseAdminClient() {
 
   return cachedAdminClient;
 }
-
-export const journalBucketName = "journal-photos";
-export const curatedBucketName = "curated-images";

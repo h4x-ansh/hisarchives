@@ -1,0 +1,263 @@
+/* A weekly manga: black ink on tinted newsprint, one paper colour per chapter, one colour page.
+   Menu, body font, grain and colours come from the home page's stylesheet.
+   First comes the still page (reduced motion, no JavaScript, very short screens). The @media block at the end adds the movement. */
+.root.root {
+  --ink: #1d0a13; --paper-1: #f3b9b3; --paper-2: #cfe6da; --ink-2: #07222a; --paper-3: #ffe08a; --ink-3: #2a1408; --pencil: #2f6f96;
+  --manga: var(--font-manga), "Arial Black", sans-serif; --edge: clamp(20px, 3.4vw, 52px);
+  background: var(--ink); color: var(--ink);
+}
+.root > header { background: var(--ink); color: var(--cream); } /* the masthead */
+.root img { max-width: none; user-select: none; }
+.root h2, .root h3 { margin: 0; font: 400 clamp(2rem, 3.7vw, 3.5rem)/1.06 var(--manga); text-wrap: balance; }
+.root p { margin: 0; }
+
+.scene { --page: var(--paper-1); position: relative; isolation: isolate; overflow: hidden; height: 100svh; min-height: 600px; background: var(--page); }
+.slash, .halfBottom, .lids { display: none; }
+
+/* ─── Shared parts ─── */
+.panel { position: absolute; inset: 0; clip-path: var(--desk); }
+.panel > img { position: absolute; z-index: -1; }
+.border { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--line, var(--ink)); pointer-events: none; }
+.border polygon { stroke-width: 11px; vector-effect: non-scaling-stroke; } /* half of it is outside the panel */
+.onPhone { display: none; }
+.rays { position: absolute; z-index: -2; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; fill: var(--ink); }
+.narrator { position: absolute; width: max-content; max-width: 17em; padding: 7px 14px 8px; border: 3px solid var(--ink); background: var(--cream); color: var(--ink); font-weight: 700; line-height: 1.35; }
+.narrator time { display: block; font: 400 0.86rem/1.4 var(--manga); }
+.root .big { position: absolute; font-size: clamp(3.6rem, 8.2vw, 7.6rem); line-height: 0.95; letter-spacing: -0.02em; paint-order: stroke; -webkit-text-stroke: 0.13em var(--stroke, var(--paper-1)); }
+.sound { position: absolute; z-index: 3; font: 400 clamp(3rem, 8vw, 7.4rem)/0.9 var(--manga); color: var(--cream); paint-order: stroke; -webkit-text-stroke: 0.14em var(--ink); pointer-events: none; }
+
+/* ─── Cover ─── */
+.stage { display: flex; flex-direction: column; }
+.stage > .scene { flex: none; }
+.stage > .cover { order: -1; } /* first on the still page; on the moving page it lies on top */
+.cover { background: none; }
+.half { position: absolute; inset: 0; isolation: isolate; overflow: hidden; background: var(--peach); }
+.coverRays { left: 66%; top: 42%; }
+.coverMe { position: absolute; z-index: -1; right: 5vw; bottom: -13%; height: 100%; width: auto; }
+.coverTitle { position: absolute; left: var(--edge); bottom: clamp(30px, 7svh, 70px); }
+.logo.logo { margin: 0 0 14px; font: 400 min(10.4vw, 21svh, 158px)/0.9 var(--manga); letter-spacing: -0.03em; color: var(--cream); paint-order: stroke; -webkit-text-stroke: 0.15em var(--ink); rotate: -4deg; transform-origin: 0 100%; }
+.logo span { display: block; margin-left: -0.02em; }
+.coverTitle > p:last-child { width: max-content; max-width: 100%; padding: 6px 14px 7px; background: var(--ink); color: var(--cream); font-weight: 700; }
+.coverKana { position: absolute; top: 96px; right: var(--edge); writing-mode: vertical-rl; font: 400 clamp(1.5rem, 2.7vw, 2.5rem)/1.2 var(--manga); paint-order: stroke; -webkit-text-stroke: 0.3em var(--peach); }
+.coverNote { left: var(--edge); top: 100px; }
+
+/* ─── Chapter one ─── */
+.childRays { left: 20%; top: 58%; opacity: 0.85; }
+.veniChild { background: var(--paper-1); }
+.veniChild > img { left: -1vw; bottom: -2%; width: min(41vw, 74svh); height: auto; }
+.veniChild .big { left: var(--edge); top: 5%; }
+.veniIdea { left: var(--edge); top: calc(6% + clamp(3.6rem, 8.2vw, 7.6rem)); }
+.veniHands { background: #1d0a13; }
+.veniHands > img { left: 39%; top: 0; width: 61%; height: 57%; object-fit: cover; object-position: 50% 40%; }
+.veniBuild { right: var(--edge); top: 5%; }
+.shakin { left: 41.5%; top: 34%; rotate: -12deg; font-size: clamp(2rem, 4.6vw, 4.2rem); }
+.veniLaunch { background: var(--cream); }
+.veniLaunch .rays { left: 69%; top: 77%; }
+.launch { position: absolute; left: 68.5%; top: 77%; width: max-content; padding: 0.9em 1.5em; translate: -50% -50%; rotate: -4deg; background: var(--cream); clip-path: polygon(0 34%, 7% 28%, 3% 8%, 16% 17%, 22% 0, 33% 13%, 45% 1%, 55% 14%, 68% 0, 75% 15%, 90% 5%, 90% 25%, 100% 36%, 94% 52%, 100% 70%, 88% 76%, 89% 97%, 73% 86%, 62% 100%, 52% 87%, 38% 100%, 30% 85%, 13% 95%, 13% 76%, 0 68%, 6% 52%); font: 400 clamp(1.4rem, 3vw, 2.8rem)/1.1 var(--manga); text-align: center; }
+.launch span { display: block; }
+.veniLaunched { right: var(--edge); bottom: 5%; }
+.don { left: 37%; bottom: 5%; rotate: -9deg; }
+
+/* ─── The mask ─── */
+.mask { --w: max(100vw, 177.78svh, 1067px); --ex: calc(50% + var(--w) * -0.0275); --ey: calc(var(--w) * 0.19); background: #0b0509; color: var(--cream); }
+.mask img { position: absolute; z-index: -1; top: 0; left: 50%; width: var(--w); height: auto; margin-left: calc(var(--w) / -2); }
+.quote { position: absolute; left: 50%; bottom: 13%; width: min(92vw, 860px); margin: 0; translate: -50% 0; text-align: center; font: 400 clamp(1.5rem, 3.1vw, 2.8rem)/1.3 var(--manga); }
+
+/* ─── Chapter two ─── */
+.vidi { --page: var(--paper-2); --ink: #07222a; color: var(--ink-2); --stroke: var(--ink-2); }
+.vidiEye { background: var(--ink-2); }
+.vidiEye > img { left: 50%; top: 31%; width: max(100vw, 111svh); height: auto; translate: -50% -52%; }
+.eyeLines { z-index: 0; left: 48%; top: 31%; opacity: 0.5; }
+.vidiEye .big { right: var(--edge); top: 7%; color: var(--paper-2); }
+.vidiMe { background: var(--paper-2); }
+.vidiMe > img { left: 1vw; top: 65%; width: min(20vw, 40svh); height: auto; }
+.profile { position: absolute; left: calc(min(20vw, 40svh) + 1.4vw); bottom: 13%; font-weight: 700; line-height: 1.45; }
+.root .name { font: 400 clamp(1.9rem, 3.6vw, 3.3rem)/1.1 var(--manga); }
+.vidiNow { background: var(--ink-2); }
+.deployed { position: absolute; left: 49%; top: 69%; max-width: 9.5em; color: var(--paper-2); font: 400 clamp(1.5rem, 3.2vw, 3rem)/1.12 var(--manga); }
+.vidiDate { right: var(--edge); bottom: 6%; }
+
+/* ─── What is being carried ─── */
+.goal { position: absolute; font-size: 1.12rem; }
+.goal h3 { margin-bottom: 8px; }
+.kanji { position: absolute; writing-mode: vertical-rl; font: 400 min(13vw, 23svh)/1 var(--manga); pointer-events: none; }
+.nindo { --page: var(--paper-2); color: var(--ink-2); }
+.nindo img { position: absolute; right: 0; top: 50%; width: min(56vw, 96svh); height: auto; translate: 0 -46%; clip-path: polygon(19% 0, 100% 0, 100% 100%, 0 100%); }
+.nindo .goal { left: var(--edge); top: 12%; bottom: 9%; display: flex; flex-direction: column; max-width: 25em; }
+.root .carried { max-width: 13em; font: 400 clamp(1.5rem, 2.3vw, 2.1rem)/1.2 var(--manga); }
+.nindo .gone.gone { margin-bottom: auto; padding-top: 8px; }
+.nindo .kanji { left: 31vw; top: 26%; color: var(--ink-2); }
+.domain { background: #020a0e; color: #eef6f4; }
+.domain img { position: absolute; z-index: -1; left: 50%; top: 0; width: max(100vw, 177.6svh); height: auto; translate: -50% 0; }
+.domain::after { content: ""; position: absolute; z-index: -1; inset: 55% 0 0; background: linear-gradient(transparent, #020a0eeb 78%); }
+.domain .goal { left: var(--edge); bottom: 8%; }
+.domain .kanji { right: var(--edge); top: 6%; font-size: min(9vw, 20svh); paint-order: stroke; -webkit-text-stroke: 0.12em #020a0e; }
+.pressure { background: var(--ink-2); }
+.pressure img { position: absolute; z-index: -1; left: 50%; bottom: 0; width: max(100vw, 178svh); height: auto; translate: -50% 0; }
+.pressure .goal { right: var(--edge); top: 8%; max-width: min(27rem, 100% - 2 * var(--edge)); padding: 16px 24px 18px; border: 5px solid var(--ink-2); background: var(--cream); color: var(--ink-2); rotate: 1.6deg; }
+.beauty .goal { left: var(--edge); top: 14%; max-width: 27em; color: #4a1526; font-weight: 700; }
+.meadow { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#7fc0bb 0%, #f8cfb2 46%, #ffd98a 72%); }
+.meadow img { position: absolute; right: 0; bottom: -3%; height: 88%; width: auto; }
+.beautySun { position: absolute; right: 5svh; top: 11%; width: 62svh; aspect-ratio: 1; border-radius: 50%; background: #fff2dd; }
+.field { position: absolute; left: 0; bottom: 0; width: 100%; height: 44%; }
+.grey { display: none; }
+.petals span { position: absolute; top: -30px; width: 15px; height: 11px; border-radius: 90% 10% 90% 10%; background: #e8737c; display: none; }
+
+/* ─── Chapter three: blue pencil, half inked ─── */
+.vici { --page: var(--paper-3); color: var(--ink-3); }
+.sketch { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--pencil); }
+.sketch path { stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.sketch .guide { stroke-width: 1.2px; opacity: 0.6; }
+.man { position: absolute; left: 60%; top: 7.5%; height: 58%; aspect-ratio: 447 / 1240; }
+.man img { position: absolute; inset: 0; height: 100%; width: auto; }
+.inked { mask: linear-gradient(transparent 42%, #000 50%); }
+.viciText { position: absolute; left: var(--edge); top: 10%; font-size: 1.12rem; font-weight: 700; line-height: 1.5; }
+.root .viciTitle { margin-bottom: 0.16em; font-size: clamp(4.4rem, 11.5vw, 10.6rem); line-height: 0.95; color: transparent; -webkit-text-stroke: 2.5px var(--pencil); }
+.root .year { font: 400 clamp(2.2rem, 4.6vw, 4.2rem)/1.15 var(--manga); }
+.next { position: absolute; left: 43.5%; right: calc(2.8% + 24px); top: 73%; bottom: 7%; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.root .toBe { font: 400 clamp(1.5rem, 2.9vw, 2.6rem)/1.15 var(--manga); }
+.tsuzuku { position: absolute; right: 0; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; font: 400 min(5vw, 5.6svh)/1 var(--manga); color: var(--pencil); }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+.button { padding: 9px 22px 10px; border-radius: 999px; background: var(--ink-3); color: var(--press); font-weight: 700; line-height: 1.4; transition: background 0.25s, color 0.25s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.button:hover { background: #fff; color: var(--ink-3); transform: translateY(-3px); }
+.root :focus-visible { outline-color: var(--pencil); }
+.root > header :focus-visible { outline-color: var(--press); }
+
+/* ─── Phones ─── */
+@media (max-width: 760px) {
+  .onDesk { display: none; }
+  .onPhone { display: block; }
+  .panel { clip-path: var(--phone); }
+  .border polygon { stroke-width: 8px; }
+  .narrator { max-width: 14em; padding: 5px 11px 6px; font-size: 0.95rem; }
+  .coverRays { left: 52%; top: 40%; }
+  .coverMe { right: 50%; bottom: 0; height: auto; width: 118vw; translate: 50% 0; }
+  .logo.logo { font-size: min(17.6vw, 15svh); }
+  .coverTitle { right: var(--edge); }
+  .coverTitle > p:last-child { width: auto; }
+  .coverNote { top: 86px; }
+  .coverKana { top: 86px; }
+  .childRays { left: 70%; top: 26%; }
+  .veniChild > img { left: auto; right: -5vw; bottom: 54%; width: min(72vw, 42svh); }
+  .veniChild .big { top: 4%; }
+  .veniIdea { top: 27%; max-width: 9em; }
+  .veniHands > img { left: 0; top: 41%; width: 100%; height: 30%; }
+  .veniBuild { right: auto; left: var(--edge); top: 56.5%; }
+  .shakin { left: 5%; top: 49.5%; }
+  .veniLaunch .rays, .launch { left: 50%; top: 84%; }
+  .veniLaunched { right: 14px; bottom: 2%; }
+  .don { left: 3%; bottom: 1.5%; }
+  .quote { bottom: 17%; }
+  .vidiEye > img { top: 21%; width: max(150vw, 84svh); translate: -48% -52%; }
+  .eyeLines { left: 50%; top: 21%; }
+  .vidiEye .big { top: 3%; }
+  .vidiMe > img { left: 0; top: 47%; width: 46vw; }
+  .profile { left: 47vw; right: 14px; top: 49%; bottom: auto; }
+  .deployed { left: var(--edge); top: 78%; }
+  .vidiDate { right: 14px; bottom: 2.5%; }
+  .nindo img { width: 100vw; top: auto; bottom: 0; translate: 0 16%; clip-path: polygon(0 7%, 100% 0, 100% 100%, 0 100%); }
+  .nindo .goal { top: 7%; bottom: auto; right: var(--edge); }
+  .nindo .gone.gone { margin-bottom: 26px; }
+  .nindo .kanji { left: auto; right: var(--edge); top: 30%; font-size: 7svh; }
+  .domain .goal { right: var(--edge); bottom: 7%; }
+  .domain .kanji { left: var(--edge); right: auto; top: auto; bottom: 19%; writing-mode: horizontal-tb; font-size: 17vw; }
+  .pressure img { translate: -43% 0; }
+  .pressure .goal { top: auto; bottom: 6%; }
+  .meadow img { right: -6vw; height: 60%; }
+  .beautySun { right: 4vw; top: auto; bottom: 17%; width: 88vw; }
+  .beauty .goal { top: 9%; right: var(--edge); }
+  .man { left: 50%; top: 35%; height: 36%; translate: -50% 0; }
+  .viciText { top: 5%; }
+  .next { left: 9%; right: 9%; top: 75%; bottom: 4.5%; gap: 5px; font-size: 0.95rem; line-height: 1.4; }
+  .tsuzuku { top: 18%; font-size: 1.4rem; }
+  .button { padding: 8px 16px 9px; }
+}
+
+/* ─── Movement ─── */
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) and (scripting: enabled) {
+  .track { height: calc((var(--len) + 1) * 100svh); }
+  .stage { --p: 0; position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--ink); }
+  .scene { position: absolute; inset: 0; height: auto; min-height: 0; }
+  .stage > .cover { order: 0; }
+
+  /* Panels are thrown onto the page */
+  .panel { transition: transform 0.34s cubic-bezier(0.2, 1.25, 0.4, 1), opacity 0.05s; }
+  .panel:not([data-in]) { opacity: 0; transform: translate(var(--from)) scale(1.35); }
+  .panel .narrator { transition: transform 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) 0.3s, opacity 0.05s 0.3s; }
+  .panel:not([data-in]) .narrator { opacity: 0; transform: translateY(22px); }
+  .sound { transition: scale 0.26s cubic-bezier(0.2, 1.7, 0.4, 1), opacity 0.05s; }
+  .sound:not([data-in]) { opacity: 0; scale: 2.6; }
+
+  /* The cover: move closer, one cut, and it slides apart */
+  .halfBottom { display: block; }
+  .half { transition: transform 0.75s cubic-bezier(0.6, 0, 0.3, 1); }
+  .halfTop { clip-path: polygon(0 0, 100% 0, 100% 27%, 0 71%); }
+  /* whole until the cut (and again once the halves are back), so no thin line crosses the photo */
+  .halfBottom { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transition: transform 0.75s cubic-bezier(0.6, 0, 0.3, 1), clip-path 0s 0.75s; }
+  .coverMe { transform-origin: 50% 30%; scale: calc(1 + min(var(--p), 0.24) * 0.9); }
+  .coverRays { scale: calc(1.15 - min(var(--p), 0.24) * 1.1); animation: judder 0.42s steps(1) infinite; }
+  @keyframes judder { 0% { rotate: 0deg; } 34% { rotate: 2.3deg; } 67% { rotate: -1.7deg; } }
+  .slash { display: block; position: absolute; left: 0; top: 71%; width: 112vw; height: 16px; margin-top: -8px; rotate: atan2(-44svh, 100vw); background: #fff; clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%); scale: 0 1; transform-origin: 0 50%; }
+  .cover[data-in] { visibility: hidden; pointer-events: none; transition: visibility 0s 1.1s; }
+  .cover[data-in] .half { transition-delay: 0.2s; }
+  .cover[data-in] .halfTop { transform: translate(-16%, -84%) rotate(-7deg); }
+  .cover[data-in] .halfBottom { clip-path: polygon(0 71%, 100% 27%, 100% 100%, 0 100%); transform: translate(16%, 100%) rotate(-7deg); transition-delay: 0.2s, 0s; }
+  .cover[data-in] .slash { animation: cut 0.5s cubic-bezier(0.3, 0, 0.1, 1) both; }
+  @keyframes cut { 45% { scale: 1 1; opacity: 1; } 100% { scale: 1 0; opacity: 1; } }
+  .veniChild[data-in] { transition-delay: 0.3s; }
+
+  /* Into Batman's eye and out into chapter two */
+  .mask, .vidi { --k: clamp(0, (var(--p) - 0.2) / 0.24, 1); }
+  .mask img { transform-origin: 47.25% 33.8%; scale: calc(1 + var(--k) * var(--k) * 5); }
+  .quote { opacity: calc(1 - var(--k) * 4); }
+  .quote [data-at] { transition: opacity 0.3s; }
+  .quote [data-at]:not([data-in]) { opacity: 0; }
+  .vidi {
+    --w: max(100vw, 177.78svh); --x: calc(50vw - var(--w) * 0.0275); --y: calc(var(--w) * 0.19);
+    --r: calc(var(--k) * var(--k) * var(--k) * 520vmax);
+    clip-path: polygon(calc(var(--x) - var(--r)) calc(var(--y) - var(--r) * 0.3), calc(var(--x) + var(--r)) calc(var(--y) + var(--r) * 0.12), calc(var(--x) + var(--r) * 0.4) calc(var(--y) + var(--r) * 0.42), calc(var(--x) - var(--r) * 0.5) calc(var(--y) + var(--r) * 0.26));
+  }
+  .vidiEye:not([data-in]) { opacity: 1; transform: none; }
+  .lids { display: block; position: absolute; inset: 0; }
+  .lids::before, .lids::after { content: ""; position: absolute; inset: 0 0 69%; background: var(--ink-2); transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1); }
+  .lids::after { inset: 31% 0 38%; }
+  .vidiEye[data-in] .lids::before { transform: translateY(-101%); }
+  .vidiEye[data-in] .lids::after { transform: translateY(110%); }
+  .vidiEye .big { transition: opacity 0.1s 0.4s; }
+  .vidiEye:not([data-in]) .big { opacity: 0; }
+  .eyeLines { animation: judder 0.42s steps(1) infinite; }
+
+  /* A domain opens from his hands */
+  .nindo img { scale: calc(1.02 + var(--p) * 0.25); transform-origin: 60% 40%; }
+  .domain { --d: clamp(0, (var(--p) - 0.16) / 0.16, 1); clip-path: circle(calc(var(--d) * var(--d) * 125vmax) at 50% 54%); }
+  .domain img { transform-origin: 50% 50%; scale: calc(1.5 - var(--d) * 0.5); }
+  .domain :is(.goal, .kanji) { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s; }
+  .domain .goal:not([data-in]) { opacity: 0; transform: translateY(40px); }
+  .domain .kanji:not([data-in]) { opacity: 0; transform: translateY(-60px); }
+
+  /* Pressure drops like a slab, then its caption */
+  .pressure { transition: transform 0.36s cubic-bezier(0.6, 0, 0.9, 0.5); box-shadow: 0 0 0 10px var(--cream); }
+  .pressure:not([data-in]) { transform: translateY(-104%); }
+  .pressure .goal { transition: transform 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) 0.42s, opacity 0.05s 0.42s; }
+  .pressure:not([data-in]) .goal { opacity: 0; transform: translateY(-60px) rotate(-5deg); }
+
+  /* Beauty slides in grey, then colour spreads from her */
+  .beauty { --c: clamp(0, (var(--p) - 0.75) / 0.19, 1); transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .beauty:not([data-in]) { transform: translateX(104%); }
+  .grey { display: block; filter: grayscale(1) contrast(1.12); }
+  .colour {
+    --h: calc(var(--c) * 92vmax);
+    mask:
+      radial-gradient(circle at 82% 58%, #000 var(--h), transparent calc(var(--h) + 2px)),
+      radial-gradient(circle at 72% 36%, #000 calc(var(--h) * 0.86), transparent calc(var(--h) * 0.86 + 2px)),
+      radial-gradient(circle at 66% 74%, #000 calc(var(--h) * 0.8), transparent calc(var(--h) * 0.8 + 2px)),
+      radial-gradient(circle at 64% 55%, #000 calc(var(--h) * 0.88 - 3vmax), transparent calc(var(--h) * 0.88 - 3vmax + 2px));
+  }
+  .petals { opacity: var(--c); }
+  .petals span { display: block; animation: fall 12s linear infinite; }
+  @keyframes fall { to { transform: translate(-14vw, 112svh) rotate(620deg); } }
+
+  /* The last page is drawn as you scroll, and never quite finished */
+  .sketch path { stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, var(--p) * 2.4, 1)); }
+  .inked { --i: calc(100% - var(--p) * 58%); mask: linear-gradient(transparent var(--i), #000 calc(var(--i) + 8%)); }
+}

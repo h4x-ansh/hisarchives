@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { IdentityPage } from "@/components/identity-page";
+import { StoryPage } from "@/components/story-page";
 
 export const metadata: Metadata = {
-  title: "me | hisarchives.xyz",
-  description: "Identity record for hisarchives.xyz.",
+  title: "Story",
+  description: "I came. I saw. To be continued.",
 };
 
 export default function MeRoute() {
-  return <IdentityPage />;
+  return <StoryPage />;
 }

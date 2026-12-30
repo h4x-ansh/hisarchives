@@ -1,0 +1,184 @@
+/* The sea at sunset. Colours, fonts, menu, grain and buttons come from the home page's stylesheet. */
+.root.root { --shore: #061c21; background: linear-gradient(var(--shore) 0, var(--shore) 110svh, #0d343b 175svh, #0a2a33 100%); }
+
+/* ─── Scene ─── */
+.scene {
+  --p: 0; --mx: 0; --slow: 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  --cx: 69%; --fig: min(60svh, 40vw); /* where Thorfinn stands, and his height */
+  position: relative; isolation: isolate; overflow: hidden; height: 100svh; min-height: 600px; max-height: 1080px;
+  background: linear-gradient(#0a2c33 0%, #1f5a5a 24%, #6f8f78 42%, #d99a5f 57%, #e9b06b 63%);
+}
+.skyLit, .night { position: absolute; inset: 0; z-index: -6; opacity: 0; transition: opacity 0.9s ease-out; }
+.skyLit { background: radial-gradient(circle at var(--cx) 42%, #ffd98a 0, #f39a55 24%, #c9553c 46%, #4a2a3c 78%, #14323a 100%); }
+.night { background: linear-gradient(#04141a, #123a45 60%, #7b4a45); opacity: calc(var(--p) * 1.3); transition: none; }
+.scene[data-lit] .skyLit { opacity: 1; }
+
+.sun {
+  --d: calc(var(--fig) * 0.98);
+  position: absolute; z-index: -5; left: var(--cx); top: calc(43% - var(--d) / 2); width: var(--d); aspect-ratio: 1; margin-left: calc(var(--d) / -2); border-radius: 50%;
+  background: #c9472f; translate: calc(var(--mx) * -14px) calc(var(--p) * 46svh);
+  transition: background-color 0.7s ease-out, box-shadow 0.9s ease-out;
+  box-shadow: 0 0 0 26px #e9855224, 0 0 0 62px #e9855214;
+}
+.scene[data-lit] .sun { background-color: #f2683a; box-shadow: 0 0 0 34px #ffcf7a55, 0 0 0 84px #ffcf7a2e, 0 0 150px 70px #ffb35a80; }
+
+.sea { position: absolute; z-index: -4; inset: 63% -2% 0; background: linear-gradient(#2d7774, #12454d 42%, #08272e); }
+.glints { position: absolute; left: var(--cx); top: 0; width: 1200px; height: 260px; margin-left: -600px; overflow: visible; }
+.glints rect, .farGlints rect { fill: #ffc98a; opacity: 0.38; animation: glint 5s ease-in-out infinite alternate; transition: fill 0.7s; }
+.scene[data-lit] .glints rect { fill: #ffe9b0; opacity: 0.6; }
+@keyframes glint { from { translate: -26px 0; } to { translate: 30px 0; } }
+
+.ship { position: absolute; z-index: -3; left: 27%; top: calc(63% - min(11vw, 150px) * 0.56); width: min(11vw, 150px); overflow: visible; transform-origin: 50% 90%; translate: calc(var(--p) * -24vw + var(--mx) * -26px) 0; scale: calc(1 - var(--p) * 0.45); animation: bob 6s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: rotate(-1.6deg) translateY(1px); } to { transform: rotate(1.8deg) translateY(-3px); } }
+.hull { fill: #14272b; }
+.sail { fill: #f7dfb8; }
+.sailStripe { fill: #b2402f; }
+.shield { fill: #d9923f; stroke: #14272b; stroke-width: 3; }
+
+/* Thorfinn floats, with the rings behind him */
+/* Arnheid, faint in the sky behind the ship */
+.memory { position: absolute; z-index: -5; left: 27%; bottom: 36.5%; width: min(35svh, 27vw); aspect-ratio: 732 / 960; margin-left: calc(min(35svh, 27vw) * -0.62); background: url("/home/arnheid.webp") 50% 0 / 100% auto no-repeat; opacity: calc(0.62 - var(--p) * 0.62); translate: calc(var(--mx) * -8px) calc(var(--p) * -7svh); scale: calc(1.12 + var(--p) * 0.2); transform-origin: 50% 100%; mask: linear-gradient(#000 54%, transparent 96%), linear-gradient(90deg, #000 66%, transparent 97%); mask-composite: intersect; transition: opacity 0.7s ease-out; }
+.scene[data-lit] .memory { opacity: calc(0.86 - var(--p) * 0.86); }
+.thorfinn { position: absolute; z-index: -2; left: var(--cx); bottom: 11%; height: var(--fig); aspect-ratio: 760 / 1079; margin-left: calc(var(--fig) * -0.352); translate: calc(var(--mx) * 18px) calc(var(--p) * 9svh); }
+.thorfinn img { position: relative; width: 100%; height: 100%; max-width: none; user-select: none; filter: brightness(0.9) saturate(0.92); animation: float 5s ease-in-out infinite; transform-origin: 50% 100%; transition: filter 0.6s ease, scale 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.scene[data-lit] .thorfinn img { filter: brightness(1.1) contrast(1.04) drop-shadow(0 0 16px #ffc76e99); scale: 1.03; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+.rings { position: absolute; left: 50%; top: 24%; width: 142%; max-width: none; translate: -50% -50%; overflow: visible; fill: none; stroke: #ffe6b8; }
+.rings circle { transform-origin: 50% 50%; transform-box: view-box; }
+.ringOuter { stroke-width: 1.8; stroke-dasharray: 5 10; opacity: 0.6; animation: spin 24s linear infinite; }
+.ringMid, .ringInner { stroke-width: 2.6; stroke-dasharray: 0 100; opacity: 0; transition: stroke-dasharray 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s; }
+.ringMid { animation: spin 16s linear infinite reverse; }
+.ringInner { animation: spin 10s linear infinite; }
+.brackets { stroke-width: 2.4; opacity: 0; transform-origin: 50% 50%; scale: 0.92; transition: opacity 0.4s, scale 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.scene[data-lit] :is(.ringOuter, .ringMid, .ringInner, .brackets) { opacity: 1; }
+.scene[data-lit] .ringMid { stroke-dasharray: 38 12; }
+.scene[data-lit] .ringInner { stroke-dasharray: 22 11.333; }
+.scene[data-lit] .brackets { scale: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.shore { position: absolute; z-index: -1; left: 0; bottom: -1px; width: 100%; height: 30%; fill: var(--shore); pointer-events: none; }
+.wheat { position: absolute; z-index: -1; left: calc(var(--cx) - min(34vw, 460px)); bottom: 13%; width: min(68vw, 920px); overflow: visible; pointer-events: none; fill: none; stroke: #8d6a35; stroke-width: 3; translate: calc(var(--mx) * 34px) 0; }
+.wheat g { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4.6s ease-in-out infinite alternate; }
+@media (min-width: 761px) { .leftStalk { display: none; } } /* they would sit behind the title */
+.grain { fill: #c78a3a; stroke: none; }
+@keyframes sway { from { transform: rotate(-2.4deg); } to { transform: rotate(3deg); } }
+
+.title { position: absolute; left: var(--wrap); bottom: clamp(34px, 7svh, 72px); max-width: min(46vw, 640px); }
+.title h1 { margin: 0 0 0.14em; font: 400 min(12.4vw, 21svh, 168px)/0.95 var(--lettering); letter-spacing: -0.012em; transform: rotate(-3deg); transform-origin: 0 100%; text-shadow: 0.006em 0.007em 0 #b2402f, 0.012em 0.014em 0 #b2402f, 0.018em 0.021em 0 #b2402f, 0.024em 0.028em 0 #b2402f, 0.03em 0.035em 0 #b2402f, 0.036em 0.042em 0 #b2402f; }
+.title p { margin: 0; max-width: 27em; font-size: 1.12rem; }
+
+/* ─── Shelf ─── */
+.shelfSection { padding: 84px var(--wrap) 110px; }
+.count { margin: 4px 0 0; color: var(--peach); }
+.shelf { display: flex; gap: 8px; height: 470px; margin: 30px 0 0; padding: 14px 0 0; list-style: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #ffffff40 transparent; }
+.drawer {
+  --go: 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative; isolation: isolate; overflow: hidden; flex: 1 1 0; min-width: 66px; border-radius: 6px 6px 0 0; cursor: pointer;
+  background: linear-gradient(90deg, #0000002e, transparent 14px calc(100% - 14px), #0000003d), var(--bg);
+  transition: flex-grow var(--go), min-width var(--go);
+}
+.drawer[data-open] { flex-grow: 7.4; min-width: min(560px, 80vw); cursor: default; }
+.shelf:has([data-open]) .drawer:not([data-open]) :is(.plate, .spine) { opacity: 0.78; }
+.drawer:not([data-open]):has(+ [data-open]), .drawer[data-open] + .drawer:not([data-open]) { flex-grow: 1.25; } /* the neighbours lean open a little */
+/* cloth bands, like a bound book */
+.drawer::before, .drawer::after { content: ""; position: absolute; z-index: -1; inset: 16px 0 auto; height: 7px; border-block: 1.5px solid var(--disc); opacity: 0.55; }
+.drawer::after { inset: auto 0 16px; }
+
+.plate { position: absolute; z-index: -1; left: 50%; top: 23%; width: 300px; aspect-ratio: 1; margin: -150px 0 0 -150px; border-radius: 50%; background: var(--disc); scale: 0.34; transition: left var(--go), top var(--go), scale var(--go), opacity 0.4s; }
+.drawer[data-open] .plate { left: 73%; top: 50%; scale: 0.94; }
+.plate :is(img, svg) { position: absolute; left: 50%; max-width: none; height: auto; transform: translateX(-50%); }
+.plate .artBot { width: 104%; bottom: -14%; }
+.plate .artBat { width: 84%; top: 34%; filter: brightness(0); }
+.plate .artWide { width: 102%; top: 21%; rotate: 2deg; }
+.plate .artSasuke { width: auto; height: 124%; bottom: -14%; }
+.plate .artChild { width: 104%; bottom: 0; clip-path: circle(48% at 50% 51%); }
+.plate .artDrawn { width: 92%; top: 4%; }
+.plate .artCover { inset: 0; width: 100%; height: 100%; transform: none; object-fit: cover; border-radius: 50%; }
+
+.spine { position: absolute; inset: 0; margin: 0; font: 400 1.5rem/1.1 var(--display); transition: opacity 0.35s; }
+.spine button { position: absolute; inset: 0; width: 100%; color: var(--cream); font: inherit; cursor: inherit; }
+.spine button:focus-visible { outline-offset: -4px; }
+.spine span { position: absolute; left: 50%; bottom: 44px; writing-mode: vertical-rl; translate: -50% 0; rotate: 180deg; white-space: nowrap; }
+.drawer[data-open] .spine span { opacity: 0; }
+.spine span { transition: opacity 0.2s; }
+.chevron { display: none; }
+
+.panel { position: absolute; left: 30px; bottom: 44px; width: 226px; opacity: 0; translate: 0 18px; pointer-events: none; transition: opacity 0.18s, translate 0.18s; }
+.drawer[data-open] .panel { opacity: 1; translate: 0 0; pointer-events: auto; transition: opacity 0.45s 0.24s, translate 0.7s 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.panel p { margin: 0 0 12px; line-height: 1.5; }
+.panel .recordTitle { font: 400 2rem/1.08 var(--display); }
+.panel .meta { margin: 0; font-size: 0.92rem; color: color-mix(in srgb, var(--cream) 86%, var(--bg)); }
+.plank { height: 16px; margin: 0 -22px; border-radius: 0 0 4px 4px; background: linear-gradient(#a8703c, #6c4120); box-shadow: 0 22px 30px -12px #02101480; }
+
+/* ─── The ship, further out ─── */
+.farSea { position: relative; isolation: isolate; overflow: hidden; height: 420px; padding: 70px var(--wrap) 0; background: linear-gradient(transparent, #15434c 62%); }
+.farMoon { position: absolute; z-index: -3; right: 17%; top: 16%; width: 200px; aspect-ratio: 1; border-radius: 50%; background: #fff2dd; box-shadow: 0 0 0 20px #fff2dd17, 0 0 0 48px #fff2dd0d; }
+.farWater { position: absolute; z-index: -2; inset: 62% 0 0; background: linear-gradient(#0f3f49, #04141a); }
+.farGlints { position: absolute; right: calc(17% - 500px); top: 0; width: 1200px; height: 260px; }
+.farGlints rect { fill: #fff2dd; opacity: 0.28; }
+.farShip { position: absolute; z-index: -1; right: calc(17% + 62px); top: calc(62% - 41px); width: 76px; animation: bob 6s ease-in-out infinite alternate; }
+.footer.footer { background: #04141a; }
+
+@media (max-width: 760px) {
+  .scene { --cx: 50%; --fig: min(50svh, 108vw); min-height: 620px; }
+  .memory { display: none; }
+  .scene { background-size: 100% 81%; background-repeat: no-repeat; }
+  .sea { top: 51%; }
+  .sun { top: calc(37% - var(--d) / 2); }
+  .skyLit { background: radial-gradient(circle at 50% 37%, #ffd98a 0, #f39a55 24%, #c9553c 46%, #4a2a3c 78%, #14323a 100%); }
+  .thorfinn { bottom: 24%; }
+  .shore { height: 36%; }
+  .wheat { left: -14vw; width: 128vw; bottom: 25%; }
+  .ship { left: 4%; width: 76px; top: calc(51% - 43px); }
+  .title { inset: auto 20px 34px; max-width: none; text-align: center; }
+  .title h1 { font-size: min(19.5vw, 16svh); transform-origin: 50% 50%; }
+  .title p { margin: 0 auto; max-width: 20em; font-size: 1rem; }
+
+  /* Drawers stack and pull open downwards */
+  .shelfSection { padding: 64px var(--wrap) 80px; }
+  .shelf { flex-direction: column; height: auto; overflow: visible; margin-top: 22px; padding: 0; }
+  .shelf .drawer.drawer.drawer { flex: none; }
+  .drawer { min-width: 0; height: 84px; border-radius: 6px; transition: height var(--go); }
+  .drawer[data-open] { flex: none; min-width: 0; height: 500px; }
+  .shelf:has([data-open]) .drawer:not([data-open]) :is(.plate, .spine) { opacity: 1; }
+  .drawer::before, .drawer::after { inset: 0 auto 0 10px; width: 6px; height: auto; border-block: 0; border-inline: 1.5px solid var(--disc); }
+  .drawer::after { inset: 0 10px 0 auto; }
+  .plate { left: 60px; top: 42px; scale: 0.23; }
+  .drawer[data-open] .plate { left: 50%; top: 160px; scale: 0.8; }
+  .spine { inset: 0 0 auto; height: 84px; }
+  .spine span { left: 104px; bottom: auto; top: 50%; writing-mode: horizontal-tb; rotate: none; translate: 0 -50%; font-size: 1.15rem; }
+  .chevron { display: block; position: absolute; right: 24px; top: 30px; width: 22px; transition: rotate 0.4s; }
+  .drawer[data-open] .chevron { rotate: 180deg; }
+  .panel { left: 34px; right: 34px; bottom: 26px; width: auto; }
+  .panel .recordTitle { font-size: 1.7rem; }
+  .plank { display: none; }
+  .farSea { height: 380px; padding-top: 50px; }
+  .farMoon { right: 12%; top: 128px; width: 120px; box-shadow: 0 0 0 14px #fff2dd17, 0 0 0 32px #fff2dd0d; }
+  .farGlints { right: calc(12% - 530px); }
+  .farShip { right: calc(12% + 27px); width: 66px; top: calc(62% - 36px); }
+}
+/* ─── Scroll animations ───
+   archive-motion.ts moves --p from 0 to 1. Without JavaScript, on very short screens
+   or with reduced motion, none of this applies and the page scrolls normally. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) and (scripting: enabled) {
+  .introTrack { height: 175svh; }
+  .introTrack .scene { position: sticky; top: 0; min-height: 0; max-height: none; }
+  .sea::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0d3b45, #04141a); opacity: calc(var(--p) * 0.85); }
+  .scene .thorfinn { scale: calc(1 + var(--p) * 0.14); transform-origin: 50% 100%; }
+  .scene:not([data-lit]) .thorfinn img { filter: brightness(calc(0.9 - var(--p) * 0.38)) saturate(0.92); }
+  .scene .wheat { scale: calc(1 + var(--p) * 0.22); transform-origin: 60% 100%; }
+  .scene .shore { transform-origin: 50% 100%; scale: 1 calc(1 + var(--p) * 0.16); }
+  .ship { translate: calc(var(--p) * -31vw + var(--mx) * -26px) 0; }
+
+  .farSea { --p: 0; }
+  .farMoon { translate: 0 calc((1 - var(--p)) * 230px); }
+  .farShip { translate: calc((1 - var(--p)) * 34vw) 0; }
+}
+/* The shelf holds the screen while the drawers open one by one */
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) and (min-height: 640px) and (scripting: enabled) {
+  .shelfTrack { height: calc(100svh + var(--count) * 24svh); }
+  .shelfSection { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100svh; padding-block: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root * { animation: none; transition-duration: 0.01s; transition-delay: 0s; }
+}

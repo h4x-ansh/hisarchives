@@ -1,17 +1,3 @@
-export type ArchiveRecord = {
-  id: string;
-  slug: string;
-  title: string;
-  archiveDate: string;
-  category: string;
-  coverImageUrl: string;
-  shortSummary: string;
-  fullDescription: string;
-  status: "Draft" | "Published";
-  createdAt: string;
-  updatedAt: string;
-};
-
 export type ArchiveRecordRow = {
   id: string;
   slug: string;
@@ -36,7 +22,6 @@ export type ArchiveCard = {
   archiveDate: string;
   accent: string;
   word: string;
-  href: string;
   shelfLabel: string;
   coverImageUrl?: string;
 };

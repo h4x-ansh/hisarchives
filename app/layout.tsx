@@ -1,48 +1,23 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { AimLock } from "@/components/aim-lock";
 import { SiteFooter } from "@/components/site-footer";
-import { AuthProvider } from "@/components/auth-provider";
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
+const description = "Every life leaves traces.";
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-serif",
-  display: "swap",
-});
-
+// What shows in the browser tab, and in the preview when someone shares a link.
 export const metadata: Metadata = {
-  title: "hisarchives.xyz — V3",
-  description: "A living archive of projects, progress, lessons, and records. V3 — CMS operational, archive infrastructure complete.",
+  title: { default: "HisArchives", template: "%s · HisArchives" },
+  description,
   metadataBase: new URL("https://hisarchives.xyz"),
   openGraph: {
-    title: "hisarchives.xyz — V3",
-    description: "A living archive of projects, progress, lessons, and records. V3 — CMS operational, archive infrastructure complete.",
+    description,
     siteName: "hisarchives.xyz",
-    url: "https://hisarchives.xyz",
     type: "website",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "hisarchives.xyz",
-      },
-    ],
+    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Ansh giving a thumbs up in front of a big sun, his name painted across the hills" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "hisarchives.xyz — V3",
-    description: "A living archive of projects, progress, lessons, and records. V3 — CMS operational, archive infrastructure complete.",
-    images: ["/og-image.svg"],
-  },
+  twitter: { card: "summary_large_image", description },
 };
 
 export default async function RootLayout({
@@ -51,12 +26,11 @@ export default async function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${instrumentSerif.variable}`}>
+    <html lang="en">
       <body>
-        <AuthProvider>
-          {children}
-          <SiteFooter />
-        </AuthProvider>
+        {children}
+        <SiteFooter />
+        <AimLock />
       </body>
     </html>
   );

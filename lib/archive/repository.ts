@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { seedArchiveRecords } from "./seed";
-import type { ArchiveCard, ArchiveRecord, ArchiveRecordRow } from "./types";
+import type { ArchiveCard, ArchiveRecordRow } from "./types";
 
 function formatArchiveYear(archiveDate: string) {
   const parsedDate = new Date(`${archiveDate}T00:00:00Z`);
@@ -22,22 +22,6 @@ function shelfLabelFromCategory(category: string) {
   return category;
 }
 
-export function archiveRowToRecord(row: ArchiveRecordRow): ArchiveRecord {
-  return {
-    id: row.id,
-    slug: row.slug,
-    title: row.title,
-    archiveDate: row.archive_date,
-    category: row.category,
-    coverImageUrl: row.cover_image_url ?? "",
-    shortSummary: row.short_summary,
-    fullDescription: row.full_description,
-    status: row.status,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
-  };
-}
-
 function rowToArchiveCard(row: ArchiveRecordRow): ArchiveCard {
   return {
     id: row.slug,
@@ -49,7 +33,6 @@ function rowToArchiveCard(row: ArchiveRecordRow): ArchiveCard {
     archiveDate: row.archive_date,
     accent: slugToAccent(row.slug),
     word: wordFromTitle(row.title),
-    href: `/archives/${row.slug}`,
     shelfLabel: shelfLabelFromCategory(row.category),
     coverImageUrl: row.cover_image_url ?? "",
   };
@@ -86,28 +69,6 @@ export async function listArchiveEntries(options?: { includeDrafts?: boolean }) 
   return normalizeRows(data as ArchiveRecordRow[]).map(rowToArchiveCard);
 }
 
-export async function getArchiveRecordById(id: string) {
-  const supabase = getSupabaseAdminClient();
-  const { data, error } = await supabase.from("archive_records").select("*").eq("id", id).maybeSingle();
-
-  if (error) {
-    throw new Error(`Failed to load archive record: ${error.message}`);
-  }
-
-  return (data as ArchiveRecordRow | null) ?? null;
-}
-
-export async function getArchiveRecordBySlug(slug: string) {
-  const supabase = getSupabaseAdminClient();
-  const { data, error } = await supabase.from("archive_records").select("*").eq("slug", slug).maybeSingle();
-
-  if (error) {
-    throw new Error(`Failed to load archive record: ${error.message}`);
-  }
-
-  return (data as ArchiveRecordRow | null) ?? null;
-}
-
 export function listSeedArchiveEntries(options?: { includeDrafts?: boolean }) {
   const rows = options?.includeDrafts ? normalizeSeedRows() : normalizeSeedRows().filter((entry) => entry.status === "Published");
   return rows.map(rowToArchiveCard);
@@ -132,16 +93,4 @@ export async function seedArchiveEntriesIfEmpty() {
       throw new Error(`Failed to seed archive records: ${insertError.message}`);
     }
   }
-}
-
-export function archiveRecordToFormValues(record: ArchiveRecordRow) {
-  return {
-    title: record.title,
-    archiveDate: record.archive_date,
-    category: record.category,
-    shortSummary: record.short_summary,
-    fullDescription: record.full_description,
-    status: record.status,
-    coverImageUrl: record.cover_image_url ?? "",
-  };
 }

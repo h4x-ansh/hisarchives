@@ -11,10 +11,6 @@ export default {
         muted: "var(--muted)",
         accent: "var(--accent)",
       },
-      fontFamily: {
-        sans: ["var(--font-geist)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-      },
       boxShadow: {
         glow: "0 0 0 1px rgba(139, 92, 246, 0.14), 0 24px 80px rgba(0, 0, 0, 0.45)",
       },

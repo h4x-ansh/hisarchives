@@ -1,1 +1,5 @@
-export { metadata, default } from "@/app/me/page";
+import { redirect } from "next/navigation";
+
+export default function IdentityRoute() {
+  redirect("/");
+}

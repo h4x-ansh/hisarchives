@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { ArchivePage } from "@/components/archive-page";
 import { hasSupabaseAdminEnv } from "@/lib/supabase/admin";
 import { listArchiveEntries, listSeedArchiveEntries, seedArchiveEntriesIfEmpty } from "@/lib/archive/repository";
+
+export const metadata: Metadata = {
+  title: "Archives",
+  description: "Things I built and kept.",
+};
 
 export const dynamic = "force-dynamic";
 

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 export function SiteFooter() {
   const pathname = usePathname();
 
-  if (pathname === "/gallery" || pathname.startsWith("/test")) {
+  if (pathname === "/" || pathname === "/archives" || pathname === "/journal" || pathname === "/me" || pathname === "/live") {
     return null;
   }
 

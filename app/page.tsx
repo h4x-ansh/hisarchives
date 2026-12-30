@@ -1,5 +1,5 @@
-import { Homepage } from "@/components/homepage";
+import { IdentityPage } from "@/components/identity-page";
 
 export default function Page() {
-  return <Homepage />;
+  return <IdentityPage />;
 }
