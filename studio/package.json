@@ -9,18 +9,34 @@
   "scripts": {
     "prepare-web": "node prepare.cjs",
     "start": "node prepare.cjs && electron .",
-    "build": "node prepare.cjs && electron-builder --win --x64 --publish never"
+    "build": "node prepare.cjs && electron-builder --win --x64 --publish never",
+    "android": "node prepare.cjs && cap sync android"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
     "@supabase/supabase-js": "^2.121.0",
     "electron": "^45.8.3",
     "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "xyz.hisarchives.studio",
-    "files": ["main.cjs", "web/**"],
-    "electronLanguages": ["en-US"],
-    "win": { "target": "nsis", "icon": "icon.png" },
-    "nsis": { "oneClick": true, "artifactName": "HisArchives-Studio-Setup.exe" }
+    "files": [
+      "main.cjs",
+      "web/**"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "artifactName": "HisArchives-Studio-Setup.exe"
+    }
   }
 }

@@ -94,5 +94,5 @@ dialog .acts { padding-top: 22px; }
   .bar { padding: 16px 20px; }
   main { padding: 28px 20px 70px; }
 }
-@media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .two { grid-template-columns: 1fr; } .bar .logo { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

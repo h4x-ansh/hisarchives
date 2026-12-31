@@ -1,0 +1,11 @@
+{
+  "appId": "xyz.hisarchives.studio",
+  "appName": "HisArchives Studio",
+  "webDir": "web",
+  "backgroundColor": "#0a2a33",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}

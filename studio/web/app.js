@@ -23,6 +23,7 @@ function h(tag, props = {}, ...children) {
 }
 
 const show = (...nodes) => {
+  goBack = null;
   root.replaceChildren(...nodes);
   scrollTo(0, 0);
 };
@@ -84,6 +85,15 @@ async function leave() {
   dirty = false;
   return true;
 }
+
+// On the phone, the back button closes a question, then leaves the form, then the app.
+let goBack = null;
+window.Capacitor?.Plugins?.App?.addListener("backButton", async () => {
+  const open = document.querySelector("dialog[open]");
+  if (open) open.dispatchEvent(new Event("cancel"));
+  else if (goBack) goBack();
+  else window.Capacitor.Plugins.App.minimizeApp();
+});
 
 // ─── Way in ───────────────────────────────────────────────────────────────────
 
@@ -257,7 +267,7 @@ async function shrink(file, max) {
 }
 
 function pictureField(label, url, changed) {
-  const state = { url: url || "", blob: null, preview: url || "" };
+  const state = { url: url || "", blob: null, preview: url || "", ready: Promise.resolve() };
   const input = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp,image/avif,image/gif", hidden: true });
   const error = h("p", { class: "err", role: "alert" });
   const pick = h("button", { class: "btn quiet", type: "button", onclick: () => input.click() });
@@ -274,17 +284,23 @@ function pictureField(label, url, changed) {
     draw();
     changed();
   }
-  input.addEventListener("change", async () => {
-    const file = input.files[0];
-    input.value = "";
-    if (!file) return;
+  async function take(file) {
     error.textContent = "";
+    pick.textContent = "Getting it ready...";
+    pick.disabled = true;
     try {
       const blob = await shrink(file, 1600);
       set(blob, URL.createObjectURL(blob));
     } catch (problem) {
       error.textContent = plain(problem);
+      draw();
     }
+    pick.disabled = false;
+  }
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+    if (file) state.ready = take(file); // saving waits for this
+    input.value = "";
   });
   draw();
   return { state, el: h("div", { class: "f" }, h("strong", {}, label), h("div", { class: "pic" }, pick, drop, input), error) };
@@ -321,6 +337,7 @@ function editor({ kind, row, rows, fields, picture, preview, read }) {
   const save = (live, done) =>
     busy(async () => {
       const values = read(live);
+      await picture.state.ready;
       let uploaded = "";
       if (picture.state.blob) {
         const path = `${crypto.randomUUID()}.webp`;
@@ -377,6 +394,7 @@ function editor({ kind, row, rows, fields, picture, preview, read }) {
   const changed = () => ((dirty = true), (error.textContent = ""), draw());
   form.addEventListener("input", changed);
   editor.changed = changed;
+  const back = async () => (await leave()) && list(kind);
   dirty = false;
   draw();
   show(
@@ -384,10 +402,11 @@ function editor({ kind, row, rows, fields, picture, preview, read }) {
     h(
       "main",
       {},
-      h("div", { class: "head" }, h("h1", {}, row ? "Edit" : k.add), h("button", { class: "link", type: "button", onclick: async () => (await leave()) && list(kind) }, "Back to the list")),
+      h("div", { class: "head" }, h("h1", {}, row ? "Edit" : k.add), h("button", { class: "link", type: "button", onclick: back }, "Back to the list")),
       h("div", { class: "edit" }, form, h("aside", { class: "look", "aria-label": "Preview" }, side, h("p", { class: "hint" }, "Roughly how it looks on the site.")))
     )
   );
+  goBack = back;
 }
 
 const need = (value, message) => {
