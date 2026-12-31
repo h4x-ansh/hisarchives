@@ -1,0 +1,26 @@
+{
+  "name": "hisarchives-studio",
+  "productName": "HisArchives Studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Add and edit the archives and journal of hisarchives.xyz",
+  "author": "Ansh",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-web": "node prepare.cjs",
+    "start": "node prepare.cjs && electron .",
+    "build": "node prepare.cjs && electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "xyz.hisarchives.studio",
+    "files": ["main.cjs", "web/**"],
+    "electronLanguages": ["en-US"],
+    "win": { "target": "nsis", "icon": "icon.png" },
+    "nsis": { "oneClick": true, "artifactName": "HisArchives-Studio-Setup.exe" }
+  }
+}
