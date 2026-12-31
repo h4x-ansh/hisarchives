@@ -22,6 +22,11 @@ function shelfLabelFromCategory(category: string) {
   return category;
 }
 
+// Only web addresses become a button.
+function webLink(url: string | null | undefined) {
+  return /^https?:\/\/\S+$/i.test(url?.trim() ?? "") ? url!.trim() : undefined;
+}
+
 function rowToArchiveCard(row: ArchiveRecordRow): ArchiveCard {
   return {
     id: row.slug,
@@ -35,6 +40,8 @@ function rowToArchiveCard(row: ArchiveRecordRow): ArchiveCard {
     word: wordFromTitle(row.title),
     shelfLabel: shelfLabelFromCategory(row.category),
     coverImageUrl: row.cover_image_url ?? "",
+    linkUrl: webLink(row.link_url),
+    linkLabel: row.link_label?.trim() || "Open",
   };
 }
 

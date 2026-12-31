@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Music, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { DISCORD_ID, type Presence } from "./presence";
 import { tapes, type Player } from "./tapes";
@@ -40,6 +40,33 @@ const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec 
 
 type PlayerProps = { player: Player | null; tape: number; playing: boolean; onToggle: () => void; onSkip: (by: number) => void };
 
+/** A name too long for its place slides past, again and again. */
+function SongName({ name }: { name: string }) {
+  const box = useRef<HTMLSpanElement>(null);
+  const text = useRef<HTMLSpanElement>(null);
+  const [slides, setSlides] = useState(false);
+
+  useEffect(() => {
+    // Kept here because the refs are already empty if the size changes just as the song does.
+    const place = box.current!;
+    const words = text.current!;
+    const check = () => setSlides(words.offsetWidth > place.clientWidth);
+    const watch = new ResizeObserver(check);
+    watch.observe(place);
+    watch.observe(words);
+    return () => watch.disconnect();
+  }, []);
+
+  return (
+    <span ref={box} className={s.song} data-slides={slides || undefined}>
+      <span className={s.slider}>
+        <span ref={text}>{name}</span>
+        {slides && <span aria-hidden>{name}</span>}
+      </span>
+    </span>
+  );
+}
+
 /** The room's own music. */
 export function MusicPlayer({ player, tape, playing, onToggle, onSkip }: PlayerProps) {
   const [at, setAt] = useState(0);
@@ -67,10 +94,11 @@ export function MusicPlayer({ player, tape, playing, onToggle, onSkip }: PlayerP
   return (
     <div className={s.player} role="group" aria-label="Music">
       <span className={s.art}>
-        <Music aria-hidden />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {tapes[tape].art ? <img src={tapes[tape].art} alt="" width={34} height={34} /> : <Music aria-hidden />}
       </span>
       <div className={s.track}>
-        <span className={s.song}>{tapes[tape].name}</span>
+        <SongName key={tape} name={tapes[tape].name} />
         <span className={s.time}>
           <span>{clock(at)}</span>
           <input

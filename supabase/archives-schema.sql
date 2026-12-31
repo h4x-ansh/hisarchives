@@ -11,6 +11,8 @@ create table if not exists public.archive_records (
   cover_image_url text,
   short_summary text not null,
   full_description text not null,
+  link_url text,
+  link_label text,
   status text not null default 'Draft',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),

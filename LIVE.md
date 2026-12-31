@@ -37,4 +37,6 @@ In Supabase, open SQL Editor, paste `supabase/migrations/007_site_counters.sql` 
 
 ## Your own music
 
-Put an mp3 in `public/live/` and add `{ name: "Song", src: "/live/song.mp3" }` to the list in `components/live/tapes.ts`.
+Put an mp3 in `public/live/` and add `{ name: "Song", length: 45, src: "/live/song.mp3", art: "/live/song.webp" }` to the list in `components/live/tapes.ts`. `length` is in seconds. `art` is the little square picture in the player (about 144 by 144, also in `public/live/`); without it a music note shows.
+
+The other pages share one quiet song, `public/music/site.mp3`. Replace that file to change it; the volume, and how much quieter it gets each time round, are in `components/site-song.tsx`.

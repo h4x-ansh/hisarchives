@@ -31,7 +31,6 @@ function Longship({ className }: { className: string }) {
 
 // Light on the water: x, y, width. The first set stays clear of the title and Thorfinn.
 const sunGlints = [[-340, 28, 140], [-352, 78, 84], [400, 40, 44], [815, 26, 150], [900, 58, 190], [850, 90, 90]];
-const moonGlints = [[500, 24, 200], [550, 48, 110], [460, 76, 260], [560, 104, 130]];
 
 function Glints({ className, lines }: { className: string; lines: number[][] }) {
   return (
@@ -259,6 +258,11 @@ function Drawer({
           <br />
           {formatDate(item.archiveDate)}
         </p>
+        {item.linkUrl && (
+          <a className={s.go} href={item.linkUrl} target="_blank" rel="noopener noreferrer">
+            {item.linkLabel}
+          </a>
+        )}
       </div>
     </motion.li>
   );
@@ -339,14 +343,6 @@ export function ArchivePage({ initialItems = [] }: { initialItems?: ArchiveCard[
       <main>
         <SeaScene />
         <Shelf items={initialItems} scrollIndex={scrollIndex} openIds={openIds} setOpenIds={setOpenIds} />
-        <section data-ending className={s.farSea}>
-          <div aria-hidden className={s.farMoon} />
-          <div aria-hidden className={s.farWater}>
-            <Glints className={s.farGlints} lines={moonGlints} />
-          </div>
-          <Longship className={s.farShip} />
-          <h2>Beauty Saves</h2>
-        </section>
       </main>
       <footer className={`${home.footer} ${s.footer}`}>
         <div>

@@ -11,6 +11,8 @@ export const seedArchiveRecords: ArchiveRecordRow[] = [
     short_summary: "Utility tooling and workflow automation preserved as an active line of work.",
     full_description:
       "This record captures the automation layer that reduces repetitive work and keeps Discord-related tasks manageable. It stays close to the workflow it supports and remains easy to revise.",
+    link_url: "https://discord.com/oauth2/authorize?client_id=1494645067552526408&scope=bot+applications.commands&permissions=1100337244374",
+    link_label: "Add to Discord",
     status: "Published",
     created_at: "2026-06-04T18:00:00.000Z",
     updated_at: "2026-06-04T18:00:00.000Z",

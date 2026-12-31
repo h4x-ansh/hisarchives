@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { AimLock } from "@/components/aim-lock";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteSong } from "@/components/site-song";
 
 const description = "Every life leaves traces.";
 
@@ -31,6 +32,7 @@ export default async function RootLayout({
         {children}
         <SiteFooter />
         <AimLock />
+        <SiteSong />
       </body>
     </html>
   );

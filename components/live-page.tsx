@@ -14,7 +14,7 @@ import s from "./live-page.module.css";
 const links: { name: string; href: string }[] = [
   { name: "Instagram", href: "https://instagram.com/_anuneet1x" },
   { name: "Spotify", href: "https://open.spotify.com/user/312enz66ekox4wfjma53m2lbo2ma" },
-  { name: "Discord", href: "https://discord.com/invite/vireon" },
+  { name: "Discord", href: "https://discord.gg/rawstudio" },
   { name: "Telegram", href: "https://t.me/h4zuo" },
   { name: "Snapchat", href: "https://snapchat.com/add/anuneet1x" },
   { name: "GitHub", href: "https://github.com/h4x-ansh" },

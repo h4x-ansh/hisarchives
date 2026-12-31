@@ -24,7 +24,7 @@
 
 .sea { position: absolute; z-index: -4; inset: 63% -2% 0; background: linear-gradient(#2d7774, #12454d 42%, #08272e); }
 .glints { position: absolute; left: var(--cx); top: 0; width: 1200px; height: 260px; margin-left: -600px; overflow: visible; }
-.glints rect, .farGlints rect { fill: #ffc98a; opacity: 0.38; animation: glint 5s ease-in-out infinite alternate; transition: fill 0.7s; }
+.glints rect { fill: #ffc98a; opacity: 0.38; animation: glint 5s ease-in-out infinite alternate; transition: fill 0.7s; }
 .scene[data-lit] .glints rect { fill: #ffe9b0; opacity: 0.6; }
 @keyframes glint { from { translate: -26px 0; } to { translate: 30px 0; } }
 
@@ -108,15 +108,10 @@
 .panel p { margin: 0 0 12px; line-height: 1.5; }
 .panel .recordTitle { font: 400 2rem/1.08 var(--display); }
 .panel .meta { margin: 0; font-size: 0.92rem; color: color-mix(in srgb, var(--cream) 86%, var(--bg)); }
+.go { display: inline-block; margin-top: 16px; padding: 8px 20px 9px; border-radius: 999px; background: var(--press); color: var(--ground); font-weight: 700; line-height: 1.4; transition: background 0.25s; }
+.go:hover { background: #fff; }
 .plank { height: 16px; margin: 0 -22px; border-radius: 0 0 4px 4px; background: linear-gradient(#a8703c, #6c4120); box-shadow: 0 22px 30px -12px #02101480; }
 
-/* ─── The ship, further out ─── */
-.farSea { position: relative; isolation: isolate; overflow: hidden; height: 420px; padding: 70px var(--wrap) 0; background: linear-gradient(transparent, #15434c 62%); }
-.farMoon { position: absolute; z-index: -3; right: 17%; top: 16%; width: 200px; aspect-ratio: 1; border-radius: 50%; background: #fff2dd; box-shadow: 0 0 0 20px #fff2dd17, 0 0 0 48px #fff2dd0d; }
-.farWater { position: absolute; z-index: -2; inset: 62% 0 0; background: linear-gradient(#0f3f49, #04141a); }
-.farGlints { position: absolute; right: calc(17% - 500px); top: 0; width: 1200px; height: 260px; }
-.farGlints rect { fill: #fff2dd; opacity: 0.28; }
-.farShip { position: absolute; z-index: -1; right: calc(17% + 62px); top: calc(62% - 41px); width: 76px; animation: bob 6s ease-in-out infinite alternate; }
 .footer.footer { background: #04141a; }
 
 @media (max-width: 760px) {
@@ -140,6 +135,7 @@
   .shelf .drawer.drawer.drawer { flex: none; }
   .drawer { min-width: 0; height: 84px; border-radius: 6px; transition: height var(--go); }
   .drawer[data-open] { flex: none; min-width: 0; height: 500px; }
+  .drawer[data-open]:has(.go) { height: 556px; }
   .shelf:has([data-open]) .drawer:not([data-open]) :is(.plate, .spine) { opacity: 1; }
   .drawer::before, .drawer::after { inset: 0 auto 0 10px; width: 6px; height: auto; border-block: 0; border-inline: 1.5px solid var(--disc); }
   .drawer::after { inset: 0 10px 0 auto; }
@@ -152,10 +148,6 @@
   .panel { left: 34px; right: 34px; bottom: 26px; width: auto; }
   .panel .recordTitle { font-size: 1.7rem; }
   .plank { display: none; }
-  .farSea { height: 380px; padding-top: 50px; }
-  .farMoon { right: 12%; top: 128px; width: 120px; box-shadow: 0 0 0 14px #fff2dd17, 0 0 0 32px #fff2dd0d; }
-  .farGlints { right: calc(12% - 530px); }
-  .farShip { right: calc(12% + 27px); width: 66px; top: calc(62% - 36px); }
 }
 /* ─── Scroll animations ───
    archive-motion.ts moves --p from 0 to 1. Without JavaScript, on very short screens
@@ -170,9 +162,6 @@
   .scene .shore { transform-origin: 50% 100%; scale: 1 calc(1 + var(--p) * 0.16); }
   .ship { translate: calc(var(--p) * -31vw + var(--mx) * -26px) 0; }
 
-  .farSea { --p: 0; }
-  .farMoon { translate: 0 calc((1 - var(--p)) * 230px); }
-  .farShip { translate: calc((1 - var(--p)) * 34vw) 0; }
 }
 /* The shelf holds the screen while the drawers open one by one */
 @media (prefers-reduced-motion: no-preference) and (min-width: 761px) and (min-height: 640px) and (scripting: enabled) {

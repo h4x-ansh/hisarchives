@@ -64,18 +64,21 @@ export type Database = {
           id: string; slug: string; title: string; archive_date: string;
           category: string; cover_image_url: string | null;
           short_summary: string; full_description: string;
+          link_url: string | null; link_label: string | null;
           status: "Draft" | "Published"; created_at: string; updated_at: string;
         };
         Insert: {
           id?: string; slug: string; title: string; archive_date: string;
           category: string; cover_image_url?: string | null;
           short_summary: string; full_description: string;
+          link_url?: string | null; link_label?: string | null;
           status?: "Draft" | "Published"; created_at?: string; updated_at?: string;
         };
         Update: {
           id?: string; slug?: string; title?: string; archive_date?: string;
           category?: string; cover_image_url?: string | null;
           short_summary?: string; full_description?: string;
+          link_url?: string | null; link_label?: string | null;
           status?: "Draft" | "Published"; created_at?: string; updated_at?: string;
         };
       };

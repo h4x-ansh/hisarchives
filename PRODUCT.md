@@ -39,8 +39,8 @@ One person's living archive, kept up by the owner himself: archives and a journa
 
 ## Evidence on Hand
 
-- Photos of the owner, cut out: `public/me1.png`, `public/me2.png`, `public/me3.png`. (`public/potrait.jpeg` is a cricketer, not the owner.)
-- Characters: `public/sasuke.png`, `public/batman-cutout.jpg`, `public/thorfin-cutout.jpg`.
+- Photos of the owner, cut out: `ansh-childhood.webp`, `ansh-lift-line.webp` and `ansh-thumbs-up-line.webp` in `public/home/`.
+- Characters: `sasuke.webp`, `batman.webp` and `thorfinn.webp` in `public/home/`.
 - No testimonials, client names or press exist. Do not invent any.
 
 ## Product Principles

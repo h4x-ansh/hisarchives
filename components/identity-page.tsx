@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Pause, Play, SkipForward } from "lucide-react";
 import { baloo, rozha, shrikhand } from "@/components/home-fonts";
 import { useHomeMotion } from "@/components/home-motion";
+import { EnterGate } from "@/components/enter-gate";
 import { TopStrip } from "@/components/top-strip";
 import s from "./identity-page.module.css";
 
@@ -14,26 +15,27 @@ const email = "anuneet.og@gmail.com";
 const github = "https://github.com/h4x-ansh";
 
 const figures = [
-  { src: "/home/ansh-thumbs-up.webp", alt: "Ansh in a black shirt, smiling with a thumbs up", w: 691, h: 1100, cls: s.figThumb, sky: s.skyDusk, time: s.dusk },
-  { src: "/home/sasuke.webp", alt: "Sasuke looking back over his shoulder, sword drawn", w: 705, h: 1300, cls: s.figSasuke, sky: s.skyNight, time: s.night },
-  { src: "/home/ansh-mirror.webp", alt: "Ansh taking a mirror photo in a Michigan sweatshirt", w: 677, h: 900, cls: s.figMirror, sky: s.skyDawn, time: s.dawn },
+  { src: "/home/ansh-thumbs-up-line.webp", alt: "Ansh in a black shirt, smiling with a thumbs up", w: 723, h: 1116, cls: s.figThumb, sky: s.skyDusk, time: s.dusk },
+  { src: "/home/sasuke-line.webp", alt: "Sasuke looking back over his shoulder, sword drawn", w: 735, h: 1315, cls: s.figSasuke, sky: s.skyNight, time: s.night },
+  { src: "/home/ansh-lift-line.webp", alt: "Ansh in a brown blazer, taking a mirror photo in a lift", w: 807, h: 931, cls: s.figLift, sky: s.skyDawn, time: s.dawn },
 ];
 
 const stats = [
   { value: "2+", label: "Years Building" },
-  { value: "7+", label: "Projects Completed" },
+  { value: "15+", label: "Projects Completed" },
   { value: "1", label: "Archive Live" },
-  { value: "∞", label: "Curiosity Level" },
 ];
 
 const skillCategories = [
   {
     label: "Development",
-    skills: ["HTML / CSS", "TypeScript", "Java", "Next.js", "Supabase", "GitHub", "Vercel", "Frontend Dev", "Python"],
+    skills: ["HTML / CSS", "TypeScript", "Java", "Next.js", "Supabase", "GitHub", "Vercel", "Frontend Dev", "Python", "Prompt Engineering"],
   },
-  { label: "AI Automation", skills: ["Prompt Engineering", "ChatGPT", "Claude", "Automation Systems"] },
-  { label: "Photography", skills: ["Mobile Photography", "Photo Editing", "Colour Grading", "Composition"] },
-  { label: "Video Editing", skills: ["CapCut", "Premiere Pro", "Motion Graphics", "Reels Editing", "Shorts Editing"] },
+  {
+    label: "Behind the Lens",
+    skills: ["Mobile Photography", "Composition", "Photo Editing", "Colour Grading", "Premiere Pro", "CapCut", "Motion Graphics", "Reels & Shorts"],
+  },
+  { label: "Classified", skills: ["Reverse Engineering", "Breaking Things on Purpose", "Disappearing for Weeks", "Coming Back with Something New"] },
 ];
 
 const discordBotUrl =
@@ -41,33 +43,45 @@ const discordBotUrl =
 
 const experience = [
   {
+    period: "2026",
+    title: "Founder, Notesify",
+    desc: "Turns long YouTube lectures into handwritten notes with one command.",
+  },
+  {
+    period: "2026 – Present",
+    title: "Head of Security, whAlien V2",
+    desc: "Runs the bot that keeps raids and scams out of Discord servers.",
+  },
+  {
+    period: "2026 – Present",
+    title: "Building My Own Jarvis",
+    desc: "Watched Iron Man, wanted one. It hears its name and talks back.",
+  },
+  {
+    period: "2026",
+    title: "Game Designer, Ascend",
+    desc: "Turned the JEE syllabus into a boss fight, one health bar at a time.",
+  },
+  {
+    period: "2026",
+    title: "Reverse Engineer, OWO Tool",
+    desc: "Took the game apart until it could play itself.",
+  },
+  {
+    period: "2024 – Present",
+    title: "Ghost Editor, Cool Clients",
+    desc: "Reels, shorts and long-form. The names stay off the record.",
+  },
+  {
+    period: "2024 – Present",
+    title: "Server Manager, Discord",
+    desc: "Started as a mod on the night shift. Now managing the server.",
+  },
+  {
     period: "2025 – Present",
-    title: "Founder & Chief Archivist, HisArchives",
-    desc: "Designed, built and still running a living archive where every decision gets recorded.",
+    title: "Freelancer",
+    desc: "Frontend and video editing. A few projects at a time.",
   },
-  {
-    period: "2026 – Present",
-    title: "Security Architect, whAlien V2",
-    desc: "Leading a Discord security bot through a full rebuild: around 17,000 lines of Python, 26 modules, 56 services.",
-  },
-  {
-    period: "2026 – Present",
-    title: "Creator of Jarvis",
-    desc: "Building a Windows assistant that hears its name, understands the order, does the job and talks back.",
-  },
-  {
-    period: "2026",
-    title: "Product Engineer, Notesify",
-    desc: "Turned a five-step study ritual into one command, then made its PDFs render 61% faster.",
-  },
-  {
-    period: "2026",
-    title: "Boss Designer, Ascend",
-    desc: "Gave the JEE syllabus health bars. Around 50 chapters, 230 topics, and every chapter is a boss fight.",
-  },
-  { period: "2025 – Present", title: "Freelancer", desc: "Open to frontend development and video editing work." },
-  { period: "2024 – 2025", title: "Freelance Video Editor", desc: "Edited reels, shorts, and long-form content for clients." },
-  { period: "2024 – 2026", title: "Discord Moderator", desc: "Moderated and managed communities across multiple servers." },
 ];
 
 // Words are wrapped one by one so they can light up while scrolling.
@@ -145,6 +159,26 @@ function Clouds() {
   );
 }
 
+/** The cat from the live room, waiting for mail. */
+function CatOnMailbox() {
+  return (
+    <svg className={s.watcher} viewBox="30 45 190 355">
+      <path className={s.post} d="M116 255h20v225h-20z" />
+      <path className={s.box} d="M72 183H178a32 32 0 0 1 32 32V262H72Z" />
+      <path className={s.door} d="M40 262V215a32 32 0 0 1 64 0V262Z" />
+      <path className={s.knob} d="M64 212h16" />
+      <path className={s.flag} d="M186 232V166h24v17h-19v49Z" />
+      <g className={s.cat}>
+        <path className={s.tail} d="M138 178C160 184 160 204 152 218S146 244 160 246" />
+        <path d="M118 98C98 98 89 126 81 148C73 171 78 186 91 186H145C158 186 163 171 155 148C147 126 138 98 118 98Z" />
+        <path className={s.ear} d="M93 86C91 76 91 66 93 57C101 60 108 64 114 70Z" />
+        <path d="M143 86C145 76 145 66 143 57C135 60 128 64 122 70Z" />
+        <ellipse cx="118" cy="87" rx="27" ry="22" />
+        <path className={s.scarf} d="M97 102C109 111 127 111 139 102L143 112C137 116 134 117 131 118L137 142 124 144 120 120C109 120 100 117 93 112Z" />
+      </g>
+    </svg>
+  );
+}
 function Hills() {
   return (
     <svg className={s.hills} viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden>
@@ -225,17 +259,13 @@ function Hoarding() {
         <h1>
           <span>Ansh</span>
         </h1>
-        <p className={s.roles}>Designer. Developer. Builder.</p>
-        <p className={s.tagline}>I build digital systems that last. Archive-first, mission-driven, and always shipping.</p>
+        <p className={s.roles}>Designer. Developer. Gamer.</p>
+        <p className={s.tagline}>I make stuff. Sometimes it even works.</p>
         <Link href="/archives" className={s.cta}>
           View Archives
         </Link>
       </div>
 
-      <p className={s.facts}>
-        <span>Based in India</span>
-        <span>Focused on JEE 2027</span>
-      </p>
       <div className={s.controls}>
         <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause pictures" : "Play pictures"}>
           {playing ? <Pause aria-hidden /> : <Play aria-hidden />}
@@ -306,6 +336,7 @@ export function IdentityPage() {
 
   return (
     <div ref={root} className={`${s.page} ${shrikhand.variable} ${rozha.variable} ${baloo.variable}`}>
+      <EnterGate />
       <TopStrip />
       <main>
         <Hoarding />
@@ -328,17 +359,13 @@ export function IdentityPage() {
           </div>
           <div data-lit className={s.aboutText}>
             <h2 id="about-title">
-              <Lit>{"I'm a student building digital infrastructure."}</Lit>
+              <Lit>Just a kid who never stopped making things.</Lit>
             </h2>
             <p>
-              <Lit>
-                {
-                  "Started with curiosity. Ended up building HisArchives — a living archive of work, discipline, and unfinished ambition. I believe in clarity, precision, and craftsmanship in everything I build."
-                }
-              </Lit>
+              <Lit>Student by day. By night I disappear into my room, put my headphones on and build things nobody asked for. I design it, break it, fix it, then lose a few games and call it research.</Lit>
             </p>
             <p>
-              <Lit>Every project gets documented. Every decision gets recorded. The archive stays active.</Lit>
+              <Lit>Most of my best ideas show up after 2am. No cape, no master plan. Just a laptop, a loud playlist and a terrible sleep schedule.</Lit>
             </p>
             <a href="#skills" className={s.textLink}>
               More about me
@@ -428,8 +455,7 @@ export function IdentityPage() {
             <div className={s.moon} />
             <Clouds />
             <Hills />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/home/silhouette.webp" alt="" width={305} height={900} loading="lazy" className={s.watcher} />
+            <CatOnMailbox />
             <svg className={s.ledge} viewBox="0 0 1440 200" preserveAspectRatio="none">
               <path d="M0 150C300 150 520 128 760 74S1100 20 1220 26 1400 60 1440 70V200H0Z" />
             </svg>

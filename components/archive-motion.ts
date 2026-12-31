@@ -30,15 +30,12 @@ export function useArchiveMotion(root: RefObject<HTMLElement | null>, onShelf: (
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
 
-      // Night falls and the ship leaves; at the end the moon rises and the ship arrives.
-      const run = (track: string, target: string, start: string, scrub: boolean | number) =>
-        gsap.fromTo(
-          el.querySelector(target),
-          { "--p": 0 },
-          { "--p": 1, ease: "none", scrollTrigger: { trigger: el.querySelector(track), start, end: "bottom bottom", scrub } }
-        );
-      run("[data-intro]", "[data-scene]", "top top", true);
-      run("[data-ending]", "[data-ending]", "top 80%", 0.4);
+      // Night falls and the ship leaves.
+      gsap.fromTo(
+        el.querySelector("[data-scene]"),
+        { "--p": 0 },
+        { "--p": 1, ease: "none", scrollTrigger: { trigger: el.querySelector("[data-intro]"), start: "top top", end: "bottom bottom", scrub: true } }
+      );
 
       let alive = true;
       document.fonts?.ready.then(() => alive && ScrollTrigger.refresh());

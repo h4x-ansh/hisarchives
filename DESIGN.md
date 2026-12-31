@@ -41,11 +41,11 @@ components:
 
 ## Overview
 
-This system covers the home page (`/`), the archives page (`/archives`), the journal (`/journal`), the story (`/me`) and the live room (`/live`). Records have no page of their own: the open book shows everything, and `/archives/...` addresses go to `/archives`. Source: `components/identity-page.tsx`, `components/archive-page.tsx`, `components/journal-page.tsx`, `components/story-page.tsx` and their `.module.css` files. The menu is shared in `components/top-strip.tsx`.
+This system covers the home page (`/`), the archives page (`/archives`), the journal (`/journal`), the story (`/me`) and the live room (`/live`). Records have no page of their own: the open book shows everything, with a button when the entry has a link, and `/archives/...` addresses go to `/archives`. Source: `components/identity-page.tsx`, `components/archive-page.tsx`, `components/journal-page.tsx`, `components/story-page.tsx` and their `.module.css` files. The menu is shared in `components/top-strip.tsx`.
 
 The page is one landscape from dusk to night. One figure stands in front of a large sun, behind a painted name. Every 6.5 seconds the figure slowly fades (2.8 seconds) to the next, and the time of day changes with it: dusk for Ansh, a red moon for Sasuke, pale dawn for the mirror photo.
 
-The archives page is the same painted world by the sea: Thorfinn stands on the shore before a red sun while a longship leaves, after the owner's line "Kahin pahunchne ke liye, kahin se nikalna bahut zaroori hota hai." The ship is seen again far out under the moon at the end.
+The archives page is the same painted world by the sea: Thorfinn stands on the shore before a red sun while a longship leaves, after the owner's line "Kahin pahunchne ke liye, kahin se nikalna bahut zaroori hota hai."
 
 The journal is the same world indoors: a notebook on a wooden desk under a lamp, with chai and a pencil. Its pages are cream paper with blue rules, a red margin and ink text in Kalam, a handwriting font used only there.
 
@@ -78,9 +78,11 @@ On the home page, `components/home-motion.ts` (GSAP ScrollTrigger, with Lenis fo
 1. The camera moves into the opening scene while the sun sets and stars appear.
 2. Words light up from dim to full as you reach them.
 3. The screen holds for the projects, and each poster opens out of its own sun.
-4. The moon rises behind the silhouette at the end.
+4. The moon rises behind the live room's cat, sitting on a mailbox, at the end.
 
-On the archives page, `components/archive-motion.ts` does the same: the sun sets, stars appear and the ship leaves; the screen holds while the drawers open one after another (wide screens only, and hovering still wins); then the moon rises and the ship arrives.
+Someone who opens the site on the home page first gets "Click to enter" (`components/enter-gate.tsx`), as on the live page. That click starts the song. It does not come back when they return from another page.
+
+On the archives page, `components/archive-motion.ts` does the same: the sun sets, stars appear and the ship leaves; the screen holds while the drawers open one after another (wide screens only, and hovering still wins).
 
 On the journal, `components/journal-motion.ts` turns the pages: the scroll position is the page position, and a turning page is cut into strips so it bends. Buttons, arrow keys and swipes scroll to the next stop. Phones show one page at a time.
 

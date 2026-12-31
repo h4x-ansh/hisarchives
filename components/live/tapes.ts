@@ -1,205 +1,89 @@
-// The cassette player. The first tapes are played live by the browser (no files, nobody's copyright).
-// To add your own music: put an mp3 in public/live/ and add { name: "Song", src: "/live/song.mp3" } below.
-
-type Tape = { name: string; /** seconds; an mp3 knows its own */ length?: number; src?: string; bpm?: number; chords?: number[][]; bass?: number[] };
-
-export const tapes: Tape[] = [
-  { name: "Late lamp", length: 156, bpm: 74, chords: [[57, 60, 64, 67], [50, 60, 65, 69], [55, 59, 62, 65], [48, 59, 64, 67]], bass: [33, 38, 31, 36] },
-  { name: "Long road", length: 174, bpm: 66, chords: [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [55, 58, 62, 65]], bass: [29, 28, 26, 31] },
-  { name: "Only rain", length: 180 },
+// The music player. The first song starts when someone enters the room, and after the last one it begins again.
+// To add a song: put an mp3 in public/live/ and add a line below. The length is in seconds, shown until the file has loaded. The art is a small square picture.
+export const tapes = [
+  { name: "barbaad hu.", length: 33, src: "/live/barbaad.mp3", art: "/live/barbaad.webp" },
+  { name: "11:11", length: 45, src: "/live/11-11.mp3", art: "/live/11-11.webp" },
+  { name: "her dreams haunt me.", length: 51, src: "/live/her-dreams-haunt-me.mp3", art: "/live/her-dreams-haunt-me.webp" },
+  { name: "closure.", length: 59, src: "/live/closure.mp3", art: "/live/closure.webp" },
 ];
 
-const hz = (note: number) => 440 * 2 ** ((note - 69) / 12);
+const LEVEL = 0.7; // the songs are loud, so the volume control never goes all the way up
+// Fades, in seconds: a song comes in softly, goes out softly at its end, and dips quickly when someone skips.
+const FADE_IN = 0.9;
+const FADE_OUT = 1.6;
+const SKIP = 0.35;
 
 /** onNext is called with the new number when a song ends by itself. */
 export function createPlayer(onNext: (index: number) => void) {
-  let ctx: AudioContext | null = null;
-  let out: GainNode;
-  let music: GainNode;
-  let noise: AudioBuffer;
-  let timer = 0;
-  let step = 0;
-  let at = 0; // seconds into the song
-  let last = 0;
-  let next = 0;
+  // One element for every song: phones only let the element that was started by a tap go on to the next song.
+  const audio = new Audio();
   let index = 0;
   let playing = false;
-  let volume = 0.6;
-  let file: HTMLAudioElement | null = null;
+  let loudness = 0.6;
+  let leaving = 0; // when the skipped song began to fade, or 0
+  let timer = 0;
+  audio.preload = "none";
+  audio.src = tapes[0].src;
 
-  const setup = () => {
-    ctx = new AudioContext();
-    out = ctx.createGain();
-    out.gain.value = 0;
-    out.connect(ctx.destination);
-    // Everything musical goes through a worn tape: no highs, a slow wobble.
-    const worn = ctx.createBiquadFilter();
-    worn.type = "lowpass";
-    worn.frequency.value = 2100;
-    const wobble = ctx.createDelay();
-    wobble.delayTime.value = 0.012;
-    const lfo = ctx.createOscillator();
-    const depth = ctx.createGain();
-    lfo.frequency.value = 0.55;
-    depth.gain.value = 0.0016;
-    lfo.connect(depth).connect(wobble.delayTime);
-    lfo.start();
-    music = ctx.createGain();
-    music.gain.value = 0.9;
-    music.connect(wobble).connect(worn).connect(out);
-
-    noise = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
-    const data = noise.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-    const layer = (type: BiquadFilterType, freq: number, gain: number) => {
-      const src = ctx!.createBufferSource();
-      const filter = ctx!.createBiquadFilter();
-      const g = ctx!.createGain();
-      src.buffer = noise;
-      src.loop = true;
-      filter.type = type;
-      filter.frequency.value = freq;
-      g.gain.value = gain;
-      src.connect(filter).connect(g).connect(out);
-      src.start();
-    };
-    layer("lowpass", 700, 0.1); // rain on the roof
-    layer("bandpass", 4200, 0.022); // rain on the glass
+  const level = () => {
+    const at = audio.currentTime;
+    const left = (audio.duration || Infinity) - at;
+    const skip = leaving ? 1 - (performance.now() - leaving) / 1000 / SKIP : 1;
+    audio.volume = loudness * LEVEL * Math.max(0, Math.min(1, at / FADE_IN, left / FADE_OUT, skip));
+    if (skip <= 0) swap();
   };
-
-  const note = (freq: number, at: number, len: number, gain: number, type: OscillatorType) => {
-    const osc = ctx!.createOscillator();
-    const g = ctx!.createGain();
-    osc.type = type;
-    osc.frequency.value = freq;
-    osc.detune.value = Math.random() * 8 - 4;
-    g.gain.setValueAtTime(0, at);
-    g.gain.linearRampToValueAtTime(gain, at + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0004, at + len);
-    osc.connect(g).connect(music);
-    osc.start(at);
-    osc.stop(at + len + 0.05);
+  const start = () => {
+    level();
+    window.clearInterval(timer);
+    timer = window.setInterval(level, 30);
+    void audio.play().catch(() => {});
   };
-
-  const hit = (at: number, len: number, gain: number, freq: number) => {
-    const src = ctx!.createBufferSource();
-    const f = ctx!.createBiquadFilter();
-    const g = ctx!.createGain();
-    src.buffer = noise;
-    f.type = "bandpass";
-    f.frequency.value = freq;
-    g.gain.setValueAtTime(gain, at);
-    g.gain.exponentialRampToValueAtTime(0.0004, at + len);
-    src.connect(f).connect(g).connect(music);
-    src.start(at, Math.random() * 3, len);
+  const swap = () => {
+    leaving = 0;
+    audio.src = tapes[index].src;
+    if (playing) start();
   };
-
-  // Eight steps to a bar, one chord a bar, played a little late and never quite the same.
-  const play8 = (tape: Tape, s: number, at: number) => {
-    const bar = Math.floor(s / 8) % 4;
-    const i = s % 8;
-    const chord = tape.chords![bar];
-    if (i === 0) {
-      chord.forEach((n, k) => note(hz(n), at + k * 0.03, 3.1, 0.085, "triangle"));
-      note(hz(tape.bass![bar]), at, 1.5, 0.3, "sine");
-    }
-    if (i === 5) note(hz(tape.bass![bar] + 12), at, 0.5, 0.13, "sine");
-    if (i > 1 && Math.random() < 0.34) note(hz(chord[(Math.random() * 4) | 0] + 12), at, 1.3, 0.05, "sine");
-    if (Math.floor(s / 8) < 2) return; // the drums come in after two bars
-    if (i === 0 || i === 5) {
-      const osc = ctx!.createOscillator();
-      const g = ctx!.createGain();
-      osc.frequency.setValueAtTime(110, at);
-      osc.frequency.exponentialRampToValueAtTime(42, at + 0.12);
-      g.gain.setValueAtTime(0.42, at);
-      g.gain.exponentialRampToValueAtTime(0.0004, at + 0.24);
-      osc.connect(g).connect(music);
-      osc.start(at);
-      osc.stop(at + 0.26);
-    }
-    if (i === 2 || i === 6) hit(at, 0.17, 0.2, 1500);
-    hit(at, 0.04, i % 2 ? 0.035 : 0.06, 7000);
-  };
-
-  const schedule = () => {
-    const tape = tapes[index];
-    if (!ctx || file) return;
-    at += ctx.currentTime - last;
-    last = ctx.currentTime;
-    if (at >= tape.length!) return ended();
-    if (!tape.chords) return;
-    const len = 30 / tape.bpm!;
-    if (next < ctx.currentTime) next = ctx.currentTime + 0.05;
-    while (next < ctx.currentTime + 0.4) {
-      play8(tape, step, next + (step % 2 ? len * 0.16 : 0));
-      step++;
-      next += len;
-    }
-  };
-
-  const loadFile = () => {
-    file?.pause();
-    file = null;
-    const { src } = tapes[index];
-    if (!src) return;
-    file = new Audio(src);
-    file.onended = () => ended();
-    file.volume = volume;
-    if (playing) void file.play().catch(() => {});
-  };
-
   const change = (to: number) => {
     index = (to + tapes.length) % tapes.length;
-    step = at = 0;
-    loadFile();
+    if (!playing || audio.paused) swap();
+    else leaving ||= performance.now();
     return index;
   };
-  const ended = () => onNext(change(index + 1));
-
-  const fade = () => ctx && out.gain.setTargetAtTime(playing ? volume : 0, ctx.currentTime, 0.12);
+  audio.onended = () => {
+    if (leaving) swap();
+    else onNext(change(index + 1));
+  };
 
   return {
     /** Must be called from a click: browsers don't allow sound before one. */
     play() {
-      if (!ctx) setup();
-      void ctx!.resume();
       playing = true;
-      last = ctx!.currentTime;
-      if (file) void file.play().catch(() => {});
-      else loadFile();
-      fade();
-      window.clearInterval(timer);
-      timer = window.setInterval(schedule, 120);
+      start();
     },
     pause() {
       playing = false;
-      file?.pause();
       window.clearInterval(timer);
-      fade();
+      audio.pause();
+      if (leaving) swap();
     },
     change,
     position() {
-      if (file) return { at: file.currentTime, length: Number.isFinite(file.duration) ? file.duration : 0 };
-      return { at, length: tapes[index].length ?? 0 };
+      if (leaving) return { at: 0, length: tapes[index].length };
+      return { at: audio.currentTime, length: Number.isFinite(audio.duration) ? audio.duration : tapes[index].length };
     },
     seek(to: number) {
-      if (file) {
-        file.currentTime = to;
-        return;
-      }
-      at = to;
-      const { bpm } = tapes[index];
-      if (bpm) step = Math.round(to / (30 / bpm));
+      if (leaving) swap();
+      audio.currentTime = to;
     },
     volume(v: number) {
-      volume = v;
-      if (file) file.volume = v;
-      fade();
+      loudness = v;
+      level();
     },
     close() {
       window.clearInterval(timer);
-      file?.pause();
-      void ctx?.close();
+      audio.onended = null;
+      audio.pause();
+      audio.removeAttribute("src");
     },
   };
 }

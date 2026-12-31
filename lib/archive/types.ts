@@ -7,6 +7,9 @@ export type ArchiveRecordRow = {
   cover_image_url: string | null;
   short_summary: string;
   full_description: string;
+  // The optional button. Missing until supabase/migrations/008_archive_links.sql has been run.
+  link_url?: string | null;
+  link_label?: string | null;
   status: "Draft" | "Published";
   created_at: string;
   updated_at: string;
@@ -24,4 +27,6 @@ export type ArchiveCard = {
   word: string;
   shelfLabel: string;
   coverImageUrl?: string;
+  linkUrl?: string;
+  linkLabel?: string;
 };
