@@ -49,7 +49,7 @@ The archives page is the same painted world by the sea: Thorfinn stands on the s
 
 The journal is the same world indoors: a notebook on a wooden desk under a lamp, with chai and a pencil. Its pages are cream paper with blue rules, a red margin and ink text in Kalam, a handwriting font used only there.
 
-The story is a weekly manga: black ink on tinted newsprint. Each chapter has its own paper: peach cover, rose for Veni, pale green for Vidi, yellow for Vici. Only "Beauty Saves" is in colour. Vici is 2027, so it stays half drawn in blue pencil.
+The story is a weekly manga: black ink on tinted newsprint. It tells the owner's life in order: Mr. Robot in 2019, first code, Delhi, the gym, the return in 2025, the Discord crew, a failed try at animation, RAW Studio, a page of dates, and the college he is aiming for. Each chapter has its own paper: peach cover, rose for Veni, pale green for Vidi, yellow for Vici. Only "Beauty Saves" is in colour. Vici is 2027, so it stays half drawn in blue pencil.
 
 The live room is a real 3D bedroom desk at night (three.js, everything modelled in code). The monitor shows what the owner is doing right now, and the objects on the desk are for playing with, never links. The window follows the real time in India.
 
@@ -86,7 +86,7 @@ On the archives page, `components/archive-motion.ts` does the same: the sun sets
 
 On the journal, `components/journal-motion.ts` turns the pages: the scroll position is the page position, and a turning page is cut into strips so it bends. Buttons, arrow keys and swipes scroll to the next stop. Phones show one page at a time.
 
-On the story, `components/story-motion.ts` holds each chapter on screen and marks parts as they land (`data-at`), so panels slam in with a shake. The cover is cut in two, chapter two opens through Batman's eye, the domain opens as a circle, and colour spreads from Arnheid.
+On the story, `components/story-motion.ts` holds each chapter on screen and marks parts as they land (`data-at`), so panels slam in with a shake. The cover is cut in two, chapter two opens through Batman's eye, the domain opens as a circle, and colour spreads from Arnheid. Other whole pages either wipe in along a slant (`.enter`) or drop like a slab (`.drop`). On the crew page, six friends' Discord pictures and names sit above the heads, with the owner's in the middle above them (in rows on tall screens), fetched by `lib/discord-people.ts` with the `DISCORD_BOT_TOKEN` setting; without it they are left out.
 
 With reduced motion or on very short screens, none of this runs and the page shows its still layout.
 

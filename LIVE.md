@@ -27,7 +27,7 @@ Discord can't see phone apps, so the phone has to say which app is open.
    - Address: `https://api.lanyard.rest/v1/users/760729575789166652/kv/phone`
    - Header: `Authorization` = your key
    - Body: `Instagram`
-3. Make another one "when Instagram closes" with method DELETE and the same address and header.
+3. Make another one "when Instagram closes" with method DELETE and the same address and header. The easiest way is to copy the first one and change the trigger, the method and the empty body. Add "screen off" as a second trigger, so locking the phone clears it too.
 
 Any app name works as the body.
 

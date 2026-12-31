@@ -58,6 +58,38 @@
 .veniLaunched { right: var(--edge); bottom: 5%; }
 .don { left: 37%; bottom: 5%; rotate: -9deg; }
 
+.robot > img { object-position: 50% 34%; }
+
+/* ─── First code, then Delhi ─── */
+.hood { background: #0b0509; color: var(--cream); }
+.hood > img { position: absolute; z-index: -1; left: calc(73vw - 122svh); top: 0; height: 100%; width: auto; } /* the hood is 48% along the picture */
+.root .terminal { position: absolute; left: var(--edge); top: 20%; margin: 0; padding: 0; list-style: none; font: 700 clamp(1.1rem, 2vw, 1.75rem)/1.9 ui-monospace, Consolas, monospace; }
+.terminal li::before { content: "> "; color: var(--paper-1); }
+.terminal b { padding-left: 0.8em; color: var(--paper-1); }
+.hoodSay { position: absolute; left: var(--edge); bottom: 13%; max-width: min(17em, 100% - 2 * var(--edge)); font: 400 clamp(1.4rem, 2.7vw, 2.4rem)/1.3 var(--manga); }
+.delhiCity { background: #1d0a13; }
+.delhiCity > img { left: 0; top: 0; width: 58%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.delhiDate { left: var(--edge); bottom: 7%; }
+.prime { background: var(--cream); }
+.prime .rays { left: 79%; top: 23%; opacity: 0.9; }
+.root .primeTitle { position: absolute; left: 60.5%; right: var(--edge); top: 6%; font-size: clamp(2.2rem, 5vw, 4.8rem); line-height: 1; text-align: center; paint-order: stroke; -webkit-text-stroke: 0.2em var(--cream); }
+.primeList { position: absolute; left: 79.5%; top: 23%; width: max-content; padding: 9px 18px 11px; translate: -50% 0; background: var(--ink); color: var(--cream); font-weight: 700; line-height: 1.5; }
+.class { background: #cf8f8c; }
+.board { position: absolute; z-index: -1; left: 51%; top: 45%; width: 49%; height: 55%; }
+.boardText { font: 400 42px var(--manga); }
+.classNote { right: var(--edge); bottom: 4%; }
+.donPrime { left: 50.5%; top: 41%; rotate: -10deg; }
+
+/* ─── The quiet part, then the gym ─── */
+.quiet { background: var(--ink); color: var(--cream); }
+.quiet > img { position: absolute; z-index: -1; left: 50%; bottom: 0; width: max(100vw, 177.78svh); height: auto; min-height: 100%; translate: -50% 0; }
+.quietSay { position: absolute; left: var(--edge); right: var(--edge); top: 24%; text-align: center; font: 400 clamp(1.5rem, 3.1vw, 2.8rem)/1.3 var(--manga); }
+.quietNote { position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; font-weight: 700; }
+.gymRays { left: 72%; top: 48%; opacity: 0.9; }
+.gym > img { position: absolute; z-index: -1; right: 9vw; bottom: 0; height: 100%; width: auto; }
+.gymText { position: absolute; left: var(--edge); bottom: 11%; max-width: min(34rem, 46vw); padding: 18px 26px 20px; border: 5px solid var(--ink); background: var(--cream); font-size: 1.12rem; font-weight: 700; rotate: -1.6deg; }
+.gymText h2 { margin-bottom: 10px; }
+
 /* ─── The mask ─── */
 .mask { --w: max(100vw, 177.78svh, 1067px); --ex: calc(50% + var(--w) * -0.0275); --ey: calc(var(--w) * 0.19); background: #0b0509; color: var(--cream); }
 .mask img { position: absolute; z-index: -1; top: 0; left: 50%; width: var(--w); height: auto; margin-left: calc(var(--w) / -2); }
@@ -76,6 +108,34 @@
 .vidiNow { background: var(--ink-2); }
 .deployed { position: absolute; left: 49%; top: 69%; max-width: 9.5em; color: var(--paper-2); font: 400 clamp(1.5rem, 3.2vw, 3rem)/1.12 var(--manga); }
 .vidiDate { right: var(--edge); bottom: 6%; }
+
+/* ─── The crew, the bots and this website ─── */
+.crew, .made { --page: var(--paper-2); --ink: #07222a; color: var(--ink-2); }
+.crew > img { position: absolute; z-index: -1; left: 50%; bottom: min(0px, 100svh - 56.25vw); width: max(100vw, 177.78svh); height: auto; min-height: 100%; object-fit: cover; translate: -50% 0; }
+.friends { position: absolute; left: 50%; bottom: min(0px, 100svh - 56.25vw); width: max(100vw, 177.78svh); aspect-ratio: 16 / 9; margin: 0; padding: 0; list-style: none; translate: -50% 0; }
+.friends li { position: absolute; left: var(--x); bottom: var(--y); display: grid; justify-items: center; width: 7.2%; margin-left: -3.6%; }
+.friends img { width: 100%; height: auto; aspect-ratio: 1; border: 4px solid var(--ink); border-radius: 22%; background: var(--cream); object-fit: cover; }
+.friends span { max-width: 9em; margin-top: -0.7em; padding: 1px 9px 2px; overflow: hidden; border: 3px solid var(--ink); background: var(--cream); color: var(--ink); font-size: 0.95rem; font-weight: 700; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.friends li > * { position: relative; }
+.friends li:nth-child(6) span { max-width: 100%; } /* close to the edge of the window */
+.root .crewSay { position: absolute; left: 50%; bottom: 7%; width: max-content; max-width: calc(100% - 2 * var(--edge)); padding: 14px 26px 18px; translate: -50% 0; rotate: -1.2deg; border: 5px solid var(--ink); background: var(--cream); text-align: center; }
+.made .veniHands { background: var(--ink-2); }
+.made .veniHands > img { filter: hue-rotate(172deg) saturate(0.5); }
+.madeBots { background: var(--paper-2); }
+.madeBots > img { left: 2vw; bottom: 0; width: min(31vw, 62svh); height: auto; filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
+.madeBotsNote { left: var(--edge); top: 100px; }
+
+/* ─── The fall and RAW Studio ─── */
+.fall { background: #020a0e; color: #eef6f4; }
+.fall > img { position: absolute; z-index: -1; left: 3vw; bottom: -4%; height: 92%; width: auto; }
+.fallText { position: absolute; left: 47%; right: var(--edge); top: 17%; font-size: 1.12rem; font-weight: 700; }
+.fallText h2 { margin-bottom: 14px; }
+.fallText .views { margin: 0.12em 0; font: 400 clamp(5rem, 14vw, 13rem)/1 var(--manga); letter-spacing: -0.03em; }
+.views span { font-size: 0.22em; letter-spacing: 0; }
+.raw { background: var(--ink-2); }
+.raw > img { position: absolute; z-index: -1; left: 50%; bottom: 0; width: max(100vw, 168.3svh); height: auto; translate: -50% 0; }
+.rawText { position: absolute; left: var(--edge); top: 14%; max-width: min(36rem, 100% - 2 * var(--edge)); padding: 18px 26px 20px; border: 5px solid var(--ink-2); background: var(--cream); color: var(--ink-2); font-size: 1.12rem; font-weight: 700; rotate: -1.4deg; }
+.rawText h2 { margin-bottom: 10px; }
 
 /* ─── What is being carried ─── */
 .goal { position: absolute; font-size: 1.12rem; }
@@ -103,6 +163,18 @@
 .grey { display: none; }
 .petals span { position: absolute; top: -30px; width: 15px; height: 11px; border-radius: 90% 10% 90% 10%; background: #e8737c; display: none; }
 
+/* ─── The dates, and now ─── */
+.log { --page: var(--paper-3); color: var(--ink-3); padding: 88px var(--edge) 24px; display: flex; flex-direction: column; justify-content: center; }
+.root .log h2 { margin-bottom: 3.4svh; }
+.log ol { display: grid; grid: repeat(7, auto) / auto-flow 1fr; column-gap: 4vw; margin: 0; padding: 0; list-style: none; }
+.log li { display: flex; align-items: baseline; gap: 18px; padding: min(1.5svh, 14px) 0; border-top: 3px solid var(--ink-3); font-size: clamp(1rem, 1.45vw, 1.35rem); font-weight: 700; line-height: 1.3; }
+.log time { flex: none; width: 8.6em; white-space: nowrap; font: 400 0.92em/1.3 var(--manga); }
+.log li:last-child { border-color: var(--pencil); color: #1f5878; }
+.climb { --page: var(--paper-3); color: var(--ink-3); }
+.climb > img { position: absolute; z-index: -1; left: 50%; bottom: 0; width: max(100vw, 138.2svh); height: auto; translate: -50% 12%; }
+.climbText { position: absolute; left: var(--edge); bottom: 10%; max-width: min(30rem, 100% - 2 * var(--edge)); padding: 18px 26px 20px; border: 5px solid var(--ink-3); background: var(--cream); font-size: 1.12rem; font-weight: 700; rotate: 1.2deg; }
+.climbText h2 { margin-bottom: 10px; }
+
 /* ─── Chapter three: blue pencil, half inked ─── */
 .vici { --page: var(--paper-3); color: var(--ink-3); }
 .sketch { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--pencil); }
@@ -124,6 +196,22 @@
 .root > header :focus-visible { outline-color: var(--press); }
 
 /* ─── Phones ─── */
+/* Tall windows cut the crew off at the sides, so their pictures stand in rows instead. */
+@media (max-aspect-ratio: 31/20) {
+  .friends { left: var(--edge); right: var(--edge); top: 4%; bottom: auto; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px 10px; width: auto; aspect-ratio: auto; translate: none; }
+  .friends li { position: static; align-content: start; width: auto; min-width: 0; margin: 0; }
+  .friends img { width: min(100%, 11svh); }
+  .friends span { max-width: 100%; }
+  .friends li:nth-child(n + 4):nth-child(-n + 6) { order: 1; }
+}
+@media (max-aspect-ratio: 31/20) and (max-width: 760px) {
+  .friends { top: 34%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2%; }
+  .friends li { width: 23%; }
+  .friends li:nth-child(n + 4):nth-child(-n + 5) { order: 0; }
+  .friends img { width: min(84%, 9svh); }
+  .friends span { padding: 0 6px 1px; font-size: 0.82rem; }
+}
+
 @media (max-width: 760px) {
   .onDesk { display: none; }
   .onPhone { display: block; }
@@ -147,13 +235,49 @@
   .veniLaunch .rays, .launch { left: 50%; top: 84%; }
   .veniLaunched { right: 14px; bottom: 2%; }
   .don { left: 3%; bottom: 1.5%; }
+  .robot > img { object-position: 50% 30%; }
+  .robot .veniBuild { top: 61%; }
+  .hood > img { left: calc(50vw - 122svh); }
+  .root .terminal { top: 15%; }
+  .delhiCity > img { width: 100%; height: 41%; }
+  .delhiDate { bottom: auto; top: 86px; }
+  .prime .rays { left: 50%; top: 52%; }
+  .root .primeTitle { left: 14px; right: 14px; top: 43%; }
+  .primeList { left: 50%; top: 50.5%; }
+  .board { left: 0; top: 66%; width: 100%; height: 34%; }
+  .classNote { left: 14px; right: 14px; bottom: 1.5%; width: auto; max-width: none; }
+  .donPrime { left: 4%; top: 34%; }
+  .quietSay { top: 26%; }
+  .gymRays { left: 50%; top: 40%; }
+  .gym > img { right: 50%; bottom: auto; top: 9%; height: 66%; translate: 50% 0; }
+  .gymText { right: var(--edge); bottom: 6%; max-width: none; padding: 14px 18px 16px; }
+  .root .crewSay { top: 13%; bottom: auto; padding: 12px 18px 15px; font-size: 1.7rem; }
+  .crew { background: #9fb4ae; }
+  .crew > img { width: 96svh; min-height: 0; translate: -55% 0; }
+  .madeBots > img { left: auto; right: 2vw; bottom: 61.5%; width: min(47vw, 27svh); }
+  .madeBotsNote { top: 88px; max-width: 9.5em; }
+  .made .veniHands > img { top: 35%; }
+  .made .veniBuild { top: 51%; max-width: none; }
+  .made .shakin { top: 44%; }
+  .made .launch, .made .veniLaunch .rays { top: 82%; }
+  .fall > img { left: 14vw; bottom: 0; height: 58%; }
+  .fallText { left: var(--edge); top: 12%; }
+  .rawText, .climbText { padding: 14px 18px 16px; }
+  .rawText { top: 13%; }
+  .raw > img { translate: -62% 0; }
+  .log { padding-top: 76px; }
+  .root .log h2 { margin-bottom: 1.8svh; font-size: 1.7rem; }
+  .log ol { grid: auto / 1fr; }
+  .log li { gap: 12px; padding: min(0.85svh, 9px) 0; border-top-width: 2px; font-size: min(1rem, 2svh); }
+  .climb > img { translate: -47% 0; }
+  .climbText { bottom: 6%; }
   .quote { bottom: 17%; }
   .vidiEye > img { top: 21%; width: max(150vw, 84svh); translate: -48% -52%; }
   .eyeLines { left: 50%; top: 21%; }
   .vidiEye .big { top: 3%; }
   .vidiMe > img { left: 0; top: 47%; width: 46vw; }
   .profile { left: 47vw; right: 14px; top: 49%; bottom: auto; }
-  .deployed { left: var(--edge); top: 78%; }
+  .deployed { left: var(--edge); top: 78%; max-width: 13em; font-size: 1.4rem; }
   .vidiDate { right: 14px; bottom: 2.5%; }
   .nindo img { width: 100vw; top: auto; bottom: 0; translate: 0 16%; clip-path: polygon(0 7%, 100% 0, 100% 100%, 0 100%); }
   .nindo .goal { top: 7%; bottom: auto; right: var(--edge); }
@@ -205,6 +329,25 @@
   .cover[data-in] .slash { animation: cut 0.5s cubic-bezier(0.3, 0, 0.1, 1) both; }
   @keyframes cut { 45% { scale: 1 1; opacity: 1; } 100% { scale: 1 0; opacity: 1; } }
   .veniChild[data-in] { transition-delay: 0.3s; }
+
+  /* Whole pages: one wipes in along a slant, one drops like a slab */
+  .enter { transition: clip-path 0.6s cubic-bezier(0.6, 0, 0.2, 1); clip-path: polygon(-30% 0, 100% 0, 100% 100%, -30% 100%); }
+  .enter:not([data-in]) { clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%); }
+  .enter:not([data-in]), .drop:not([data-in]) { pointer-events: none; }
+  .drop { transition: transform 0.36s cubic-bezier(0.6, 0, 0.9, 0.5); box-shadow: 0 0 0 10px var(--cream); }
+  .drop:not([data-in]) { transform: translateY(-104%); }
+  .drop > div { transition: transform 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) 0.42s, opacity 0.05s 0.42s; }
+  .drop:not([data-in]) > div { opacity: 0; transform: translateY(-60px) rotate(-5deg); }
+  .enter > .panel:first-child:not([data-in]) { opacity: 1; transform: none; }
+
+  /* Lines that appear as you reach them */
+  :is(.terminal, .fallText, .log, .hood, .quiet) [data-at] { transition: opacity 0.12s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  :is(.terminal, .fallText, .log, .hood, .quiet) [data-at]:not([data-in]) { opacity: 0; transform: translateY(10px); }
+  .quiet > img { transform-origin: 49% 92%; scale: calc(1.02 + var(--p) * 0.3); }
+
+  .friends li { transition: transform 0.3s cubic-bezier(0.2, 1.5, 0.4, 1), opacity 0.05s; }
+  .friends li:not([data-in]) { opacity: 0; transform: translateY(22px) scale(0.6); }
+  .hood > img { scale: calc(1 + var(--p) * 0.14); }
 
   /* Into Batman's eye and out into chapter two */
   .mask, .vidi { --k: clamp(0, (var(--p) - 0.2) / 0.24, 1); }
