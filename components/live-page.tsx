@@ -6,6 +6,7 @@ import { baloo, rozha, shrikhand } from "@/components/home-fonts";
 import { DiscordCard, MusicPlayer } from "@/components/live/hud";
 import { sentence, usePresence } from "@/components/live/presence";
 import type { Room, Spot } from "@/components/live/room";
+import { StillRoom } from "@/components/live/still-room";
 import { createPlayer, type Player } from "@/components/live/tapes";
 import { TopStrip } from "@/components/top-strip";
 import home from "./identity-page.module.css";
@@ -29,7 +30,8 @@ export function LivePage() {
   const tip = useRef<HTMLSpanElement>(null);
   const room = useRef<Room | null>(null);
   const [inside, setInside] = useState(false);
-  const [flat, setFlat] = useState(false); // no 3D on this device
+  const [tries, setTries] = useState(0); // 0: the full 3D room, 1: a lighter one, 2: a picture of it
+  const flat = tries > 1;
   const [ready, setReady] = useState(false);
   const [turn, setTurn] = useState(0);
   const [hover, setHover] = useState<Spot | null>(null);
@@ -40,9 +42,9 @@ export function LivePage() {
   const [tape, setTape] = useState(0);
   const [views, setViews] = useState<number | null>(null);
 
-  // Songs stay off the monitor: they have the frame beside the record player.
+  // Songs stay off the monitor: they have the frame beside the record player. The picture has no such frame, so there they take turns.
   const song = presence.channels.find((c) => c.kind === "spotify");
-  const onScreen = presence.channels.filter((c) => c.kind !== "spotify");
+  const onScreen = presence.channels.filter((c) => flat || c.kind !== "spotify");
   const count = onScreen.length;
   const index = count ? turn % count : 0;
   const channel = onScreen[index];
@@ -84,32 +86,52 @@ export function LivePage() {
   };
   useEffect(() => () => player?.close(), [player]);
 
+  const wentIn = useRef(false);
+
   // The room is loaded after the page, so the text and links are there first.
   useEffect(() => {
+    if (tries > 1) {
+      setReady(true);
+      return;
+    }
     let gone = false;
+    const tryNext = () => {
+      if (gone) return;
+      setReady(false);
+      setClose(false);
+      setHover(null);
+      setTries(tries + 1);
+    };
     const el = canvas.current!;
     const css = getComputedStyle(el);
     const fonts = { big: css.getPropertyValue("--display") || "serif", text: css.getPropertyValue("--font-baloo") || "sans-serif" };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    Promise.all([import("@/components/live/room"), document.fonts.load(`400 60px ${fonts.big}`), document.fonts.load(`700 40px ${fonts.text}`)])
+    // a font that fails to load is no reason to go without the room
+    const font = (name: string) => document.fonts.load(name).catch(() => []);
+    Promise.all([import("@/components/live/room"), font(`400 60px ${fonts.big}`), font(`700 40px ${fonts.text}`)])
       .then(([{ createRoom }]) => {
         if (gone) return;
-        room.current = createRoom(el, fonts, still, {
+        room.current = createRoom(el, fonts, still, tries > 0, {
+          onLost: tryNext,
           onPick: (spot) => act.current(spot),
           onHover: (spot, x, y) => {
             setHover(spot);
             if (tip.current) tip.current.style.translate = `${Math.min(x + 18, innerWidth - 200)}px ${y + 20}px`;
           },
         });
+        if (wentIn.current) room.current.enter();
         setReady(true);
       })
-      .catch(() => !gone && (setFlat(true), setReady(true)));
+      .catch((error) => {
+        console.warn("The 3D room did not start:", error);
+        tryNext();
+      });
     return () => {
       gone = true;
       room.current?.dispose();
       room.current = null;
     };
-  }, []);
+  }, [tries]);
 
   useEffect(() => {
     if (ready) room.current?.show(presence, channel);
@@ -154,6 +176,7 @@ export function LivePage() {
 
   const enter = () => {
     setInside(true);
+    wentIn.current = true;
     room.current?.enter();
     togglePlay();
   };
@@ -166,8 +189,9 @@ export function LivePage() {
   };
 
   return (
-    <main className={`${home.page} ${s.root} ${shrikhand.variable} ${rozha.variable} ${baloo.variable}`} data-inside={inside || undefined} data-flat={flat || undefined}>
-      <canvas ref={canvas} className={s.canvas} aria-hidden />
+    <main className={`${home.page} ${s.root} ${shrikhand.variable} ${rozha.variable} ${baloo.variable}`} data-inside={inside || undefined} data-room={["full", "lite", "picture"][tries]}>
+      {/* a new canvas for each try: one that failed can not be used again */}
+      {flat ? <StillRoom presence={presence} channel={channel} /> : <canvas key={tries} ref={canvas} className={s.canvas} aria-hidden />}
       <div className={s.shade} />
       <div className={s.top}>
         <TopStrip current="/live" />
@@ -186,11 +210,11 @@ export function LivePage() {
       </div>
 
       <div className={s.panel} inert={!inside}>
-        {/* The room shows this as pictures. In words it is for screen readers, and for devices without 3D. */}
+        {/* The room shows this as pictures. In words it is for screen readers. */}
         <div className={s.words}>
           <h1>Ansh, live</h1>
           <p aria-live="polite">{now}</p>
-          {song && channel && <p>{sentence(presence, song)}</p>}
+          {song && channel && song !== channel && <p>{sentence(presence, song)}</p>}
         </div>
 
         <nav className={s.links} aria-label="Find me">

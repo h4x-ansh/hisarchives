@@ -196,22 +196,19 @@
 .root > header :focus-visible { outline-color: var(--press); }
 
 /* ─── Phones ─── */
-/* Tall windows cut the crew off at the sides, so their pictures stand in rows instead. */
-@media (max-aspect-ratio: 31/20) {
-  .friends { left: var(--edge); right: var(--edge); top: 4%; bottom: auto; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px 10px; width: auto; aspect-ratio: auto; translate: none; }
-  .friends li { position: static; align-content: start; width: auto; min-width: 0; margin: 0; }
-  .friends img { width: min(100%, 11svh); }
+/* Tall windows cut the crew off at the sides, so their pictures stand in rows instead, with Ansh alone on top. */
+@media (max-aspect-ratio: 31/20), (max-width: 760px) {
+  .friends { left: var(--edge); right: var(--edge); top: 3%; bottom: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 1.6%; width: auto; aspect-ratio: auto; translate: none; }
+  .friends li { position: static; align-content: start; width: 15%; margin: 0; }
+  .friends .me { order: -1; width: 100%; }
+  .friends img { width: max(7svh, 44px); }
   .friends span { max-width: 100%; }
-  .friends li:nth-child(n + 4):nth-child(-n + 6) { order: 1; }
 }
-@media (max-aspect-ratio: 31/20) and (max-width: 760px) {
-  .friends { top: 34%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 2%; }
-  .friends li { width: 23%; }
-  .friends li:nth-child(n + 4):nth-child(-n + 5) { order: 0; }
-  .friends img { width: min(84%, 9svh); }
+@media (max-width: 760px) {
+  .friends { top: 34%; gap: 8px 2%; }
+  .friends li { width: 30%; }
   .friends span { padding: 0 6px 1px; font-size: 0.82rem; }
 }
-
 @media (max-width: 760px) {
   .onDesk { display: none; }
   .onPhone { display: block; }
@@ -253,7 +250,7 @@
   .gymText { right: var(--edge); bottom: 6%; max-width: none; padding: 14px 18px 16px; }
   .root .crewSay { top: 13%; bottom: auto; padding: 12px 18px 15px; font-size: 1.7rem; }
   .crew { background: #9fb4ae; }
-  .crew > img { width: 96svh; min-height: 0; translate: -55% 0; }
+  .crew > img { width: max(100vw, 84svh); min-height: 0; translate: -55% 0; }
   .madeBots > img { left: auto; right: 2vw; bottom: 61.5%; width: min(47vw, 27svh); }
   .madeBotsNote { top: 88px; max-width: 9.5em; }
   .made .veniHands > img { top: 35%; }

@@ -12,13 +12,17 @@ export type Spot = "screen" | "lamp" | "window" | "cat";
 export type RoomEvents = {
   onHover: (spot: Spot | null, x: number, y: number) => void;
   onPick: (spot: Spot | null) => void;
+  /** The device dropped the 3D picture and did not bring it back. */
+  onLost: () => void;
 };
 export type Room = ReturnType<typeof createRoom>;
 
-export function createRoom(canvas: HTMLCanvasElement, fonts: { big: string; text: string }, still: boolean, events: RoomEvents) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+/** `lite` is the second try, for devices that could not manage the full room: no shadows, no smoothing, fewer pixels. */
+export function createRoom(canvas: HTMLCanvasElement, fonts: { big: string; text: string }, still: boolean, lite: boolean, events: RoomEvents) {
+  const phone = Math.min(screen.width, screen.height) < 700;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lite, powerPreference: lite || phone ? "default" : "high-performance" });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !lite;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene();
@@ -426,7 +430,7 @@ export function createRoom(canvas: HTMLCanvasElement, fonts: { big: string; text
   moon.position.set(-4.6, 13, -17);
   moon.target.position.set(0.6, 0, 1);
   moon.castShadow = true;
-  moon.shadow.mapSize.set(2048, 1024);
+  moon.shadow.mapSize.set(phone ? 1024 : 2048, 1024);
   moon.shadow.bias = -0.0005;
   moon.shadow.normalBias = 0.03;
   moon.shadow.radius = 4;
@@ -555,7 +559,7 @@ export function createRoom(canvas: HTMLCanvasElement, fonts: { big: string; text
   const resize = () => {
     const w = canvas.clientWidth || 1;
     const h = canvas.clientHeight || 1;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, w < 800 ? 1.75 : 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.25 : w < 800 ? 1.75 : 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     narrow = camera.aspect < 0.95;
@@ -685,6 +689,18 @@ export function createRoom(canvas: HTMLCanvasElement, fonts: { big: string; text
   const visible = () => renderer.setAnimationLoop(document.hidden ? null : frameLoop);
   document.addEventListener("visibilitychange", visible);
 
+  // Phones may drop the 3D picture to save memory, and usually give it back by themselves.
+  let waiting = 0;
+  const lost = () => {
+    window.clearTimeout(waiting);
+    waiting = window.setTimeout(() => {
+      if (!renderer.getContext().isContextLost()) return;
+      if (document.hidden) lost();
+      else events.onLost();
+    }, 2500);
+  };
+  canvas.addEventListener("webglcontextlost", lost);
+
   return {
     enter() {
       on = true;
@@ -738,6 +754,8 @@ export function createRoom(canvas: HTMLCanvasElement, fonts: { big: string; text
     },
     dispose() {
       renderer.setAnimationLoop(null);
+      window.clearTimeout(waiting);
+      canvas.removeEventListener("webglcontextlost", lost);
       document.removeEventListener("visibilitychange", visible);
       watcher.disconnect();
       canvas.removeEventListener("pointerdown", down);

@@ -24,6 +24,7 @@ export function picture(src: string | null, onReady: () => void) {
     images.set(src, img);
     onReady();
   };
+  img.onerror = () => window.setTimeout(() => images.delete(src), 10000); // a bad moment on the phone's network: try again later
   img.src = src;
   return null;
 }

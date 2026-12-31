@@ -307,7 +307,7 @@ function Crew({ crew, owner }: CrewProps) {
               if (!friend) return null;
               const [x, y] = HEADS[i].split(" ");
               return (
-                <li key={friend.id} style={{ "--x": `${x}%`, "--y": `${y}%` } as Vars} data-at={0.01 + i * 0.015}>
+                <li key={friend.id} className={friend === owner ? s.me : undefined} style={{ "--x": `${x}%`, "--y": `${y}%` } as Vars} data-at={0.01 + i * 0.015}>
                   <img src={friend.avatar} alt="" width={256} height={256} loading="lazy" />
                   <span>{friend.name}</span>
                 </li>
